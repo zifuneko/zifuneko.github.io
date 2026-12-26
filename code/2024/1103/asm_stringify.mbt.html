@@ -67,7 +67,7 @@
 <body>
 <div class="wrap">
 <div class="bar">
-<div><span class="file">asm_stringify.mbt</span><span class="meta">2024-11-03 · rust · 9 行</span></div>
+<div><span class="file">asm_stringify.mbt</span><span class="meta">2024-11-03 · rust · 9 行 · 190 B</span></div>
 <a class="back" href="/calendar/">← 回到日历</a>
 </div>
 <div class="code-card"><figure class="highlight rust"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">pub</span> <span class="keyword">fn</span> <span class="title function_">print_functions</span>(asm : Array[AssemblyFunction]) <span class="punctuation">-&gt;</span> <span class="type">String</span> {</span><br><span class="line">  <span class="keyword">let</span> <span class="variable">logger</span> = Buffer::<span class="title function_ invoke__">new</span>()</span><br><span class="line">  <span class="keyword">for</span> <span class="variable">f</span> <span class="keyword">in</span> asm {</span><br><span class="line">    f.<span class="title function_ invoke__">output</span>(logger)</span><br><span class="line">    logger.<span class="title function_ invoke__">write_string</span>(<span class="string">&quot;\n&quot;</span>)</span><br><span class="line">  }</span><br><span class="line">  logger.<span class="title function_ invoke__">to_string</span>()</span><br><span class="line">}</span><br><span class="line"></span><br></pre></td></tr></table></figure></div>

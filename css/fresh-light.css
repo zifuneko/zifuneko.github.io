@@ -1016,36 +1016,70 @@ hr.custom-hr::after,
 .cc-calendar .cc-weekdays span:nth-child(7) {
   color: #bccbd9;
 }
-/* 详情里的代码文件列表 */
+/* 详情里的代码文件：卡片网格，每个文件一张小卡 */
 .cc-calendar .cc-code-list {
   list-style: none;
-  margin: 0;
+  margin: 2px 0 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(228px, 1fr));
+  gap: 8px;
 }
 .cc-calendar .cc-code-list li {
   list-style: none;
   margin: 0;
-  padding: 2px 0;
+  padding: 0;
   border: none;
   background: none;
 }
 .cc-calendar .cc-code-list li::before { content: none; display: none; }
-.cc-calendar .cc-code-list a {
+.cc-calendar .cc-code-list a.cc-code-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 12px 10px;
+  border: 1px solid #e8f1fa;
+  border-radius: 10px;
+  background: #fafcff;
+  text-decoration: none;
+  border-bottom: 1px solid #e8f1fa;
+  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+.cc-calendar .cc-code-list a.cc-code-card:hover {
+  background: #fff;
+  border-color: #cfe2f5;
+  box-shadow: 0 8px 18px -12px rgba(70, 110, 150, 0.45);
+  transform: translateY(-1px);
+}
+.cc-calendar .cc-code-name {
+  display: block;
   font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
-  font-size: 0.86em;
+  font-size: 0.82em;
   font-weight: 600;
   color: #2c3e50;
-  border-bottom: none;
+  line-height: 1.45;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.cc-calendar .cc-code-list a:hover { color: #6ba4d9; }
 .cc-calendar .cc-code-meta {
-  font-size: 0.74em;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.72em;
   color: #a3b4c5;
-  margin-left: 7px;
 }
+.cc-calendar .cc-code-lang {
+  font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+  font-size: 0.92em;
+  font-weight: 600;
+  color: #5d80a4;
+  background: #eef5fc;
+  border-radius: 4px;
+  padding: 1px 5px;
+  line-height: 1.5;
+}
+.cc-calendar .cc-code-facts { color: #a3b4c5; }
 /* 可读性微调：统计文字更清晰、年份选择器与周列字号补齐 */
 .cc-calendar .cc-summary {
   font-size: 0.94em;

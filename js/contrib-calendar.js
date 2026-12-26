@@ -260,7 +260,9 @@
       codeSec.className = 'cc-section';
       var codeTitle = document.createElement('span');
       codeTitle.className = 'cc-section-title';
-      codeTitle.textContent = '代码 ' + codeList.length + ' 个文件';
+      var codeLines = 0;
+      codeList.forEach(function (item) { codeLines += (item.lines || 0); });
+      codeTitle.textContent = '代码 ' + codeList.length + ' 个文件 · ' + codeLines + ' 行';
       codeSec.appendChild(codeTitle);
 
       var codeUl = document.createElement('ul');
@@ -268,13 +270,33 @@
       codeList.forEach(function (item) {
         var li = document.createElement('li');
         var a = document.createElement('a');
+        a.className = 'cc-code-card';
         a.href = item.url;
-        a.textContent = item.name;
+        a.title = item.name;
+
+        var nameEl = document.createElement('span');
+        nameEl.className = 'cc-code-name';
+        nameEl.textContent = item.name;
+        a.appendChild(nameEl);
+
+        var metaEl = document.createElement('span');
+        metaEl.className = 'cc-code-meta';
+
+        var badge = document.createElement('span');
+        badge.className = 'cc-code-lang';
+        badge.textContent = item.lang;
+        metaEl.appendChild(badge);
+
+        var facts = [];
+        if (item.lines) facts.push(item.lines + ' 行');
+        if (item.size) facts.push(item.size < 1024 ? item.size + ' B' : (item.size / 1024).toFixed(1) + ' KB');
+        var factEl = document.createElement('span');
+        factEl.className = 'cc-code-facts';
+        factEl.textContent = facts.join(' · ');
+        metaEl.appendChild(factEl);
+
+        a.appendChild(metaEl);
         li.appendChild(a);
-        var tag = document.createElement('span');
-        tag.className = 'cc-code-meta';
-        tag.textContent = item.lang + ' · ' + item.lines + ' 行';
-        li.appendChild(tag);
         codeUl.appendChild(li);
       });
       codeSec.appendChild(codeUl);
