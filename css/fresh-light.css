@@ -1,0 +1,628 @@
+/* ===== 自托管 Webfont：Inter（正文英文）+ JetBrains Mono（代码） ===== */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ===== 全局文字色：冷调墨蓝灰，和浅蓝粉背景同色系 ===== */
+:root {
+  --font-color: #43536a;
+  --text-highlight-color: #2c3e50;
+  --card-meta: #8b9bb0;
+  --toc-link-color: #5d7186;
+  --blockquote-color: #64748b;
+  --light-grey: #e8eff7;
+  --dark-grey: #d2dde8;
+  --search-input-color: #43536a;
+  --search-a-color: #43536a;
+}
+
+/* ===== 所有页头横幅：浅蓝 → 浅紫 → 浅粉 ===== */
+#page-header,
+#page-header.full_page,
+#page-header.post-bg,
+#page-header.not-home-page {
+  background: linear-gradient(165deg, #eef7ff 0%, #f5f2fd 48%, #fdeff5 100%) !important;
+  background-attachment: scroll !important;
+}
+
+/* 去掉压在背景上的深色遮罩 */
+#page-header:not(.not-top-img):before {
+  background-color: transparent !important;
+}
+
+/* ===== 首页大标题：蓝粉渐变字（只在首页） ===== */
+#page-header #site-info {
+  position: absolute;
+  top: 40%;
+  padding: 0 24px;
+  width: 100%;
+}
+
+#page-header #site-info #site-title {
+  margin: 0;
+  font-size: clamp(2.3rem, 6vw, 4.4rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.03em;
+  line-height: 1.2 !important;
+  color: #86b6dd;
+  text-shadow: none !important;
+  background-image: linear-gradient(100deg, #8cbde4 0%, #a8d0ee 30%, #d2b3dc 62%, #f4b4c5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 16px rgba(140, 189, 228, 0.18));
+}
+
+#page-header #site-info::after {
+  content: '';
+  display: block;
+  width: 72px;
+  height: 4px;
+  margin: 22px auto 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #96c6e8 0%, #f5b8c8 100%);
+}
+
+#page-header #site-subtitle {
+  margin-top: 16px;
+  color: #7d90a6 !important;
+  font-size: clamp(1rem, 1.6vw, 1.25rem) !important;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-shadow: none !important;
+}
+
+#page-header #scroll-down .scroll-down-effects {
+  color: #93a8bd !important;
+}
+
+/* ===== 内页页头标题（图库 / 标签 / 分类等）：深墨色，比首页小一号 ===== */
+#page-header #page-site-info #site-title {
+  font-size: clamp(2.4rem, 4.8vw, 3.7rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em;
+  color: #33465c !important;
+  text-shadow: none !important;
+  background-image: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  filter: none !important;
+}
+
+/* ===== 文章页页头：标题与元信息改深色，白字压在浅底上看不清 ===== */
+#page-header #post-info .post-title {
+  color: #2c3e50 !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em;
+  line-height: 1.35 !important;
+  text-shadow: none !important;
+}
+
+#page-header #post-info #post-meta,
+#page-header #post-info #post-meta a,
+#page-header #post-info #post-meta time,
+#page-header #post-info #post-meta i,
+#page-header #post-info #post-meta span,
+#page-header #post-info #post-meta .post-meta-label {
+  color: #6b7d92 !important;
+  text-shadow: none !important;
+}
+
+#page-header #post-info #post-meta a:hover {
+  color: #6ba4d9 !important;
+}
+
+/* 文章页横幅底部的分隔装饰 */
+#page-header #post-info .post-title::after {
+  border-color: #dbe6f1;
+}
+
+/* ===== 顶部导航：文字降一档色阶，悬停回到品牌蓝 ===== */
+#nav a,
+#nav span.site-page,
+#nav #toggle-menu,
+#nav .site-name {
+  color: #4b5563 !important;
+  text-shadow: none !important;
+  font-weight: 500;
+}
+
+/* 图标必须保留 Font Awesome 的 900 字重，否则实心图标会变成方块 */
+#nav .site-page i,
+#nav #toggle-menu i,
+#nav #search-button i {
+  color: #4b5563 !important;
+  font-family: "Font Awesome 7 Free" !important;
+  font-weight: 900 !important;
+  text-shadow: none !important;
+}
+
+#nav #blog-info .site-name {
+  color: #374151 !important;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+#nav a:hover,
+#nav span.site-page:hover,
+#nav .site-page:hover i,
+#nav #blog-info:hover,
+#nav #blog-info:hover .site-name {
+  color: #111827 !important;
+}
+
+#page-header.nav-fixed #nav a,
+#page-header.nav-fixed #nav span.site-page,
+#page-header.nav-fixed #nav #blog-info,
+#page-header.nav-fixed #nav #toggle-menu {
+  color: #4b5563 !important;
+}
+
+/* ===== 桌面端导航：站名左 / 菜单居中 / 搜索右，三段式平衡 ===== */
+@media (min-width: 768px) {
+  #nav {
+    position: relative;
+    align-items: center;
+    border-bottom: 1px solid rgba(203, 213, 225, 0.55);
+  }
+
+  #nav #blog-info {
+    flex: 0 0 auto;
+  }
+
+  #nav .menus_items {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+  }
+
+  #nav .menus_items .menus_item {
+    padding: 0 18px;
+  }
+
+  #nav #menus {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+  }
+
+  /* 搜索前一道细短竖线，右侧不再是孤零零一个图标 */
+  #nav #search-button {
+    display: flex;
+    align-items: center;
+    padding-left: 18px;
+  }
+
+  #nav #search-button::before {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 15px;
+    margin-right: 14px;
+    background: rgba(148, 163, 184, 0.5);
+  }
+
+  #nav #search-button .site-page {
+    padding-left: 0;
+  }
+}
+
+/* ===== 首页文章卡片标题 ===== */
+#recent-posts .recent-post-item > .recent-post-info > .article-title {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+#recent-posts .recent-post-item > .recent-post-info > .article-title:hover {
+  color: #6ba4d9;
+}
+/* 导航里的「搜索」二字换英文，不动主题语言包 */
+#nav #search-button .site-page > span {
+  font-size: 0;
+  letter-spacing: 0;
+}
+
+#nav #search-button .site-page > span::after {
+  content: 'Search';
+  margin-left: 4px;
+  font-size: var(--global-font-size);
+  letter-spacing: 0.02em;
+}
+/* ===== 标题字重补齐：原来只有 400 的标题统一提到 700 ===== */
+#aside-content .card-widget .item-headline,
+#aside-content .card-widget .item-headline span {
+  color: #2c3e50 !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em;
+}
+
+#aside-content .card-widget .item-headline i {
+  color: #2c3e50 !important;
+}
+
+#article-container h1,
+#article-container h2,
+#article-container h3,
+#article-container h4,
+#article-container h5 {
+  font-weight: 700 !important;
+  letter-spacing: 0.01em;
+}
+
+/* 归档列表标题 */
+#article-container .article-sort-item-title {
+  font-weight: 600 !important;
+}
+
+/* 侧栏小标题（如「最新文章」里的条目日期）不加粗，保持层次 */
+#aside-content .aside-list .content .title {
+  font-weight: 500;
+}
+/* ===== 公告喇叭图标：不要抖动 ===== */
+#aside-content .card-announcement .item-headline i.fa-shake {
+  animation: none !important;
+  transform: none !important;
+}
+
+/* ===== 侧栏头像：静止，不旋转不缩放 ===== */
+.card-info .avatar-img,
+.card-info .avatar-img img {
+  animation: none !important;
+}
+.card-info .avatar-img img {
+  transition: filter 0.3s ease !important;
+}
+.card-info:hover .avatar-img img,
+.card-info .avatar-img:hover img {
+  transform: none !important;
+}
+
+/* ===== 头像下方的名字加粗 ===== */
+.card-info .author-info-name {
+  font-weight: 700;
+  color: #2c3e50;
+  letter-spacing: 0.01em;
+}
+
+/* ===== 导航栏左上角头像（绝对定位，不参与排版，动画更顺） ===== */
+#blog-info .nav-site-title {
+  position: relative;
+  display: inline-block;
+  padding-left: 35px;
+  vertical-align: middle;
+}
+#blog-info .nav-site-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  margin-top: -13px;
+  border-radius: 50%;
+  background: url("/img/avatar-nav.png") center / cover no-repeat;
+  box-shadow: 0 0 0 2px #ffffff, 0 1px 4px rgba(44, 62, 80, 0.14);
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: opacity, transform;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+/* 导航滑动/淡入时，让头像所在的整块独立成层，避免抖动 */
+#page-header.nav-fixed #nav {
+  will-change: transform, opacity;
+}
+/* 头像下方名字加粗（提权覆盖主题 500） */
+#aside-content .card-info .author-info-name,
+.card-info .author-info-name {
+  font-weight: 700 !important;
+  color: #2c3e50;
+}
+/* ===== 相册分组：副标题恢复主题原有的「悬停才浮现」 ===== */
+/* 只补一点描边阴影，保证浮在封面上也看得清，其余交回主题 */
+.gallery-group figcaption p {
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+}
+.gallery-group .gallery-group-name {
+  font-weight: 700;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+/* ===== 图库页：修复浮动导致的高度塌陷（卡片跑到白框外面） ===== */
+#article-container::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+/* ===== 相册分组标题（OI / LIFE）字号加大 ===== */
+.gallery-group .gallery-group-name,
+.container figure.gallery-group .gallery-group-name {
+  font-size: 2.2em !important;
+  font-weight: 800 !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0.02em;
+  padding: 6px 0 4px !important;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+/* ===== 分隔线：去掉剪刀图标，改为两端渐隐的细线 + 中心小圆点 ===== */
+hr.custom-hr,
+.custom-hr,
+#search-dialog hr,
+#local-search .search-dialog hr {
+  position: relative;
+  display: block;
+  width: 100% !important;
+  height: 2px !important;
+  margin: 38px auto !important;
+  border: none !important;
+  background: linear-gradient(
+    90deg,
+    rgba(150, 192, 236, 0) 0%,
+    rgba(150, 192, 236, 0.85) 20%,
+    rgba(238, 172, 192, 0.9) 80%,
+    rgba(238, 172, 192, 0) 100%
+  ) !important;
+}
+hr.custom-hr::before,
+.custom-hr::before,
+#search-dialog hr::before,
+#local-search .search-dialog hr::before {
+  content: none !important;
+  display: none !important;
+}
+hr.custom-hr::after,
+.custom-hr::after,
+#search-dialog hr::after,
+#local-search .search-dialog hr::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: #e9a4bb;
+}
+/* ===== 搜索弹窗：整体重做外观 ===== */
+.search-dialog {
+  top: 8% !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border-radius: 18px !important;
+  background: #ffffff !important;
+  box-shadow: 0 26px 60px -14px rgba(44, 62, 80, 0.24), 0 0 0 1px rgba(220, 232, 245, 0.9) !important;
+}
+
+/* 顶部标题栏 */
+.search-dialog .search-nav {
+  margin: 0 !important;
+  padding: 16px 20px 14px !important;
+  background: linear-gradient(135deg, #f3f9ff 0%, #fdf4f8 100%) !important;
+  border-bottom: 1px solid #e8f0f9 !important;
+  font-size: 15px !important;
+}
+.search-dialog .search-dialog-title {
+  margin: 0 !important;
+  color: #2c3e50 !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em;
+}
+.search-dialog .search-close-button {
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 28px !important;
+  height: 28px;
+  margin: -6px -6px -6px 0;
+  border-radius: 50%;
+  color: #93a4b8 !important;
+  font-size: 14px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.search-dialog .search-close-button:hover {
+  background: rgba(107, 164, 217, 0.12);
+  color: #2c3e50 !important;
+}
+
+/* 输入框 */
+.search-dialog .local-search-input {
+  position: relative;
+  padding: 18px 20px 2px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+.search-dialog .local-search-input::before {
+  content: "\f002";
+  position: absolute;
+  left: 36px;
+  top: 40px;
+  transform: translateY(-50%);
+  color: #a7bacd;
+  font-family: "Font Awesome 7 Free";
+  font-weight: 900;
+  font-size: 13px;
+  line-height: 1;
+  pointer-events: none;
+}
+.search-dialog .local-search-input input {
+  height: 44px !important;
+  padding: 0 16px 0 40px !important;
+  border: 1px solid #e3eefa !important;
+  border-radius: 12px !important;
+  background: #f7fafd !important;
+  color: #2c3e50 !important;
+  font-size: 14px !important;
+  box-shadow: none !important;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.search-dialog .local-search-input input::placeholder {
+  color: #a3b5c8 !important;
+}
+.search-dialog .local-search-input input:focus {
+  border-color: #a6cdec !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 4px rgba(140, 190, 235, 0.16) !important;
+}
+
+/* 输入框与结果之间的分隔：细渐隐，不带圆点 */
+.search-dialog hr {
+  margin: 16px 20px 0 !important;
+  height: 1px !important;
+  border: none !important;
+  background: linear-gradient(
+    90deg,
+    rgba(150, 192, 236, 0) 0%,
+    rgba(150, 192, 236, 0.45) 30%,
+    rgba(238, 172, 192, 0.45) 70%,
+    rgba(238, 172, 192, 0) 100%
+  ) !important;
+}
+.search-dialog hr::before,
+.search-dialog hr::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* 结果区 */
+#local-search-results {
+  padding: 8px 20px 20px !important;
+}
+.search-dialog .search-result-list {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-height: calc(70vh - 190px);
+}
+.local-search-hit-item {
+  margin: 2px 0 !important;
+  padding: 8px 10px !important;
+  border-radius: 10px;
+  transition: background-color 0.2s ease !important;
+}
+.local-search-hit-item:hover {
+  background: #f4f9fe !important;
+  transform: none !important;
+}
+.local-search-hit-item a {
+  color: #3b4d63 !important;
+  text-decoration: none !important;
+}
+.local-search-hit-item a:hover {
+  color: #4f8cc9 !important;
+}
+.search-dialog .search-result-title {
+  font-weight: 700 !important;
+  color: #2c3e50 !important;
+}
+.search-dialog .search-result {
+  margin: 2px 0 0 !important;
+  color: #7a8b9e !important;
+  font-size: 0.85em !important;
+  line-height: 1.7 !important;
+}
+.search-keyword {
+  padding: 0 2px;
+  border-radius: 4px;
+  background: rgba(107, 164, 217, 0.14);
+  color: #4b86c4 !important;
+}
+#local-search-stats .search-result-stats {
+  color: #9aabbd !important;
+  font-size: 0.9em !important;
+  text-align: center !important;
+}
+#loading-database {
+  padding: 20px 0 !important;
+  color: #8fa1b5 !important;
+  font-size: 0.92em;
+}
+
+/* 手机上恢复全屏 */
+@media (max-width: 768px) {
+  .search-dialog {
+    top: 0 !important;
+    border-radius: 0 !important;
+  }
+}
+/* 搜索框细节：聚焦光圈收轻、空状态给提示 */
+.search-dialog .local-search-input input:focus {
+  border-color: #b9d7f0 !important;
+  box-shadow: 0 0 0 3px rgba(160, 200, 240, 0.14) !important;
+}
+#local-search-results:empty::after {
+  content: "输入关键词开始搜索";
+  display: block;
+  padding: 28px 0 26px;
+  color: #a9b8c9;
+  font-size: 0.88em;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+/* 搜索结果列表去序号、更干净的留白 */
+#local-search-results ol,
+#local-search-results ul { padding-left: 0 !important; margin: 0 !important; }
+#local-search-results .local-search-hit-item {
+  list-style: none !important;
+  padding: 10px 12px !important;
+  margin: 0 0 4px !important;
+}
+#local-search-results .local-search-hit-item a { font-size: 0.98em !important; }
+#local-search-results .search-result {
+  display: block;
+  margin-top: 4px;
+  line-height: 1.65 !important;
+}
+#local-search-stats { padding: 2px 0 6px !important; }
+#local-search .search-dialog .search-nav { height: auto !important; padding: 14px 20px 12px !important; }
+/* 结果项去掉主题自带的 “1.” 伪元素序号 */
+#local-search-results .local-search-hit-item::before,
+#local-search-results .local-search-hit-item::marker {
+  content: none !important;
+  display: none !important;
+}
+#local-search-results .local-search-hit-item { padding-left: 12px !important; }
