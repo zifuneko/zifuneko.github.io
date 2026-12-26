@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astd.cpp · 2026-09-12</title>
+<meta name="robots" content="noindex">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: linear-gradient(160deg, #f7fbff 0%, #fdf6f9 100%);
+    color: #37474f;
+    font-family: 'Inter', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    min-height: 100vh;
+    padding: 28px 16px 56px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .bar {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+  }
+  .file { font-size: 1.05rem; font-weight: 800; color: #2c3e50; letter-spacing: .01em; }
+  .meta { font-size: .82rem; color: #93a5b8; margin-left: 10px; font-weight: 500; }
+  .back {
+    font-size: .82rem; color: #5d80a4; text-decoration: none;
+    border: 1px solid #e3eefa; background: #f7fafd; padding: 7px 13px; border-radius: 10px;
+    transition: all .18s ease;
+  }
+  .back:hover { background: #fff; border-color: #cfe2f5; color: #2c3e50; }
+  .code-card {
+    background: #fff; border: 1px solid #e8f1fa; border-radius: 14px;
+    box-shadow: 0 18px 40px -22px rgba(44, 62, 80, .28);
+    overflow: hidden;
+  }
+  figure.highlight { margin: 0; background: #fbfdff; }
+  figure.highlight table { width: 100%; border-collapse: collapse; }
+  figure.highlight td { border: none; padding: 0; vertical-align: top; background: none; }
+  figure.highlight td.gutter {
+    width: 1%; user-select: none; background: #f6fafd; border-right: 1px solid #eef4fa;
+  }
+  figure.highlight pre {
+    margin: 0; padding: 14px 0; font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+    font-size: 13px; line-height: 1.65; background: none; border: none; color: #3d4f63;
+    overflow-x: auto;
+  }
+  figure.highlight td.code pre { padding-left: 14px; padding-right: 18px; }
+  figure.highlight td.gutter pre { padding-left: 14px; padding-right: 12px; color: #b6c6d6; text-align: right; }
+  figure.highlight .line { display: inline-block; }
+  /* 语法着色（与站点浅色主题一致的低饱和配色） */
+  .highlight .comment, .highlight .quote { color: #9aabbd; font-style: italic; }
+  .highlight .keyword, .highlight .selector-tag, .highlight .literal, .highlight .doctag { color: #b06a9a; }
+  .highlight .string, .highlight .meta .string, .highlight .regexp, .highlight .addition { color: #4f8a6d; }
+  .highlight .number, .highlight .symbol, .highlight .bullet, .highlight .link { color: #c07b4a; }
+  .highlight .title, .highlight .section, .highlight .name, .highlight .selector-id { color: #3f6fa8; }
+  .highlight .function .title, .highlight .title.function_ { color: #3f6fa8; }
+  .highlight .type, .highlight .class .title, .highlight .built_in { color: #4a7fb5; }
+  .highlight .attr, .highlight .attribute, .highlight .variable, .highlight .template-variable { color: #7a6fae; }
+  .highlight .meta, .highlight .preprocessor { color: #8a94a6; }
+  .highlight .deletion { color: #c06565; }
+  .highlight .params { color: #4d5f73; }
+  .highlight .emphasis { font-style: italic; }
+  .highlight .strong { font-weight: 700; }
+  .foot { margin-top: 14px; font-size: .78rem; color: #a6b6c6; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="bar">
+<div><span class="file">Astd.cpp</span><span class="meta">2026-09-12 · cpp · 48 行</span></div>
+<a class="back" href="/calendar/">← 回到日历</a>
+</div>
+<div class="code-card"><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> ep emplace </span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> eb emplace_back</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> ll long long</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> ull unsigned ll</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> fr(a,b,c) for(int a = (b);a &lt;= (c);a ++)</span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;<span class="function"><span class="type">void</span> <span class="title">read</span><span class="params">(T &amp;x)</span></span>{x = <span class="number">0</span>;<span class="type">int</span> f = <span class="number">1</span>;<span class="type">char</span> c = <span class="built_in">getchar</span>();<span class="keyword">while</span>(!<span class="built_in">isdigit</span>(c)){<span class="keyword">if</span>(c == <span class="string">&#x27;-&#x27;</span>) f = <span class="number">-1</span>;c = <span class="built_in">getchar</span>();}<span class="keyword">while</span>(<span class="built_in">isdigit</span>(c)) x = x * <span class="number">10</span> + c - <span class="string">&#x27;0&#x27;</span>,c = <span class="built_in">getchar</span>();x *= f;}</span><br><span class="line"><span class="type">const</span> <span class="type">int</span> N = <span class="number">200000</span>;</span><br><span class="line"><span class="type">int</span> T,n,m,L,V,d[N],v[N],a[N],p[N],ans,lst;</span><br><span class="line">vector&lt;pair&lt;<span class="type">int</span>,<span class="type">int</span>&gt;&gt; sg;</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span>{</span><br><span class="line">  cin.<span class="built_in">tie</span>(<span class="number">0</span>)-&gt;<span class="built_in">sync_with_stdio</span>(<span class="number">0</span>);</span><br><span class="line">  cin &gt;&gt; T;</span><br><span class="line">  <span class="keyword">while</span>(T --){</span><br><span class="line">    sg.<span class="built_in">clear</span>(),ans = lst = <span class="number">0</span>;</span><br><span class="line">    cin &gt;&gt; n &gt;&gt; m &gt;&gt; L &gt;&gt; V;</span><br><span class="line">    <span class="built_in">fr</span>(i,<span class="number">1</span>,n) cin &gt;&gt; d[i] &gt;&gt; v[i] &gt;&gt; a[i];</span><br><span class="line">    <span class="built_in">fr</span>(i,<span class="number">1</span>,m) cin &gt;&gt; p[i];</span><br><span class="line">    <span class="built_in">fr</span>(i,<span class="number">1</span>,n){</span><br><span class="line">      <span class="type">int</span> l,r;<span class="comment">//要将超速区间表述为整数闭区间 [l,r]</span></span><br><span class="line">      <span class="keyword">if</span>(a[i] &gt; <span class="number">0</span>){</span><br><span class="line">       <span class="keyword">if</span>(v[i] &gt; V) l = d[i],r = L;<span class="comment">//一路超速到尽头</span></span><br><span class="line">       <span class="keyword">else</span> l = d[i] + (V * V - v[i] * v[i]) / (<span class="number">2</span> * a[i]) + <span class="number">1</span>,r = L;<span class="comment">//如果整除，速度到达 V 的瞬间不算超速，左端点应该+1；不整除考虑向上取整，在不整除的情况下就是向下取整再+1</span></span><br><span class="line">      }</span><br><span class="line">      <span class="keyword">else</span> <span class="keyword">if</span>(a[i] &lt; <span class="number">0</span>){</span><br><span class="line">        <span class="keyword">if</span>(v[i] &gt; V) l = d[i],r = d[i] + (v[i] * v[i] - V * V - <span class="number">1</span>) / (<span class="number">-2</span> * a[i]);<span class="comment">//和上面的讨论类似，这里是上取整再-1</span></span><br><span class="line">        <span class="comment">//为了避免负数计算除法向零舍入的讨论，我把上式分子分母取反，变为正数后进行运算</span></span><br><span class="line">        <span class="keyword">else</span> <span class="keyword">continue</span>;<span class="comment">//做减速运动，一开始没有超速，就一直不会超速</span></span><br><span class="line">      }</span><br><span class="line">      <span class="keyword">else</span>{</span><br><span class="line">        <span class="keyword">if</span>(v[i] &gt; V) l = d[i],r = L;<span class="comment">//一路超速到尽头</span></span><br><span class="line">        <span class="keyword">else</span> <span class="keyword">continue</span>;</span><br><span class="line">      }</span><br><span class="line">      <span class="type">int</span> X,Y;<span class="comment">//将 [l,r] 转化为测速仪数列 p 上的区间 p[x...y]</span></span><br><span class="line">      X = <span class="built_in">lower_bound</span>(p + <span class="number">1</span>,p + m + <span class="number">1</span>,l) - p;</span><br><span class="line">      Y = <span class="built_in">upper_bound</span>(p + <span class="number">1</span>,p + m + <span class="number">1</span>,r) - p - <span class="number">1</span>;</span><br><span class="line">      <span class="keyword">if</span>(X &lt;= Y) sg.<span class="built_in">eb</span>(X,Y);</span><br><span class="line">    }</span><br><span class="line">    <span class="built_in">sort</span>(sg.<span class="built_in">begin</span>(),sg.<span class="built_in">end</span>(),[](pair&lt;<span class="type">int</span>,<span class="type">int</span>&gt; a,pair&lt;<span class="type">int</span>,<span class="type">int</span>&gt; b){</span><br><span class="line">      <span class="keyword">return</span> a.second &lt; b.second;</span><br><span class="line">    });<span class="comment">//按右端点排序</span></span><br><span class="line">    <span class="keyword">for</span>(<span class="keyword">auto</span> [l,r] : sg) <span class="keyword">if</span>(lst &lt; l) ans ++,lst = r;<span class="comment">//贪心过程</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;%d %d\n&quot;</span>,<span class="built_in">int</span>(sg.<span class="built_in">size</span>()),m - ans);</span><br><span class="line">  }</span><br><span class="line">  <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">} </span><br><span class="line"></span><br></pre></td></tr></table></figure></div>
+<p class="foot">zifuneko's Blog · 源码存档</p>
+</div>
+</body>
+</html>

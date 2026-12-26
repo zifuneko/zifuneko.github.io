@@ -1,0 +1,442 @@
+(function () {
+  'use strict';
+
+  var WEEKDAY_LABELS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+  var MONTH_LABELS = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
+  var GAP = 3; // 与 CSS 的 --cc-gap 保持一致
+
+  function parseKey(key) {
+    var parts = String(key).split('-');
+    return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  }
+
+  function keyOf(date) {
+    var m = date.getMonth() + 1;
+    var d = date.getDate();
+    return date.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (d < 10 ? '0' + d : d);
+  }
+
+  function levelOf(count) {
+    if (!count) return 0;
+    if (count <= 2) return 1;
+    if (count <= 5) return 2;
+    if (count <= 11) return 3;
+    return 4;
+  }
+
+  function resolveDataUrl() {
+    var script = document.currentScript;
+    if (!script) {
+      var all = document.getElementsByTagName('script');
+      for (var i = all.length - 1; i >= 0; i--) {
+        if (all[i].src && all[i].src.indexOf('contrib-calendar.js') !== -1) { script = all[i]; break; }
+      }
+    }
+    if (script && script.src) {
+      return script.src.replace(/js\/contrib-calendar\.js(\?.*)?$/, 'contrib.json');
+    }
+    return '/contrib.json';
+  }
+
+  var root = document.getElementById('cc-calendar');
+  if (!root) return;
+
+  var weeksEl = document.getElementById('cc-weeks');
+  var monthsEl = document.getElementById('cc-months');
+  var summaryEl = document.getElementById('cc-summary');
+  var detailEl = document.getElementById('cc-detail');
+  var yearEl = document.getElementById('cc-year');
+  var tip = document.createElement('div');
+  tip.className = 'cc-tip';
+  document.body.appendChild(tip);
+
+  var days = {};
+  var todayKey = '';
+  var currentYearData = null;
+  var codeDays = {};
+  var codeTotals = { files: 0, lines: 0, days: 0 };
+
+  function codeCountOf(key) {
+    var list = codeDays[key];
+    return list ? list.length : 0;
+  }
+
+  function buildGrid(yearData) {
+    currentYearData = yearData;
+    days = yearData.days || {};
+    weeksEl.innerHTML = '';
+    monthsEl.innerHTML = '';
+
+    var start = parseKey(yearData.start);
+    var end = parseKey(yearData.end);
+    var cursor = new Date(start.getTime());
+    var lastMonth = -1;
+    var lastLabelWeek = -10;
+    var weekIndex = 0;
+
+    while (cursor <= end) {
+      var column = document.createElement('div');
+      column.className = 'cc-week';
+
+      if (weekIndex === 0) {
+        var label = document.createElement('span');
+        label.className = 'cc-month-label';
+        label.textContent = MONTH_LABELS[cursor.getMonth()];
+        label.style.gridColumn = String(weekIndex + 1);
+        monthsEl.appendChild(label);
+        lastMonth = cursor.getMonth();
+        lastLabelWeek = weekIndex;
+      }
+
+      for (var i = 0; i < 7; i++) {
+        var cellDate = new Date(cursor.getTime());
+        cellDate.setDate(cellDate.getDate() + i);
+        var key = keyOf(cellDate);
+        var cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'cc-cell';
+
+        if (cellDate > end || cellDate < start) {
+          cell.className += ' cc-cell-empty';
+          cell.disabled = true;
+          cell.tabIndex = -1;
+        } else {
+          var info = days[key];
+          var codeList = codeDays[key];
+          var count = (info ? info.count : 0) + (codeList ? codeList.length : 0);
+          cell.className += ' lv' + levelOf(count);
+          cell.setAttribute('data-date', key);
+          cell.setAttribute('data-count', String(count));
+          if (count) cell.setAttribute('aria-label', key + '，' + count + ' 条记录');
+        }
+
+        if (key === todayKey) cell.className += ' is-today';
+
+        column.appendChild(cell);
+      }
+
+      weeksEl.appendChild(column);
+
+      var nextWeekStart = new Date(cursor.getTime());
+      nextWeekStart.setDate(nextWeekStart.getDate() + 7);
+      if (nextWeekStart <= end) {
+        var firstOfNext = new Date(nextWeekStart.getFullYear(), nextWeekStart.getMonth(), 1);
+        if (nextWeekStart.getMonth() !== lastMonth && firstOfNext < nextWeekStart && weekIndex + 1 - lastLabelWeek >= 3) {
+          var mLabel = document.createElement('span');
+          mLabel.className = 'cc-month-label';
+          mLabel.textContent = MONTH_LABELS[nextWeekStart.getMonth()];
+          mLabel.style.gridColumn = String(weekIndex + 2);
+          monthsEl.appendChild(mLabel);
+          lastMonth = nextWeekStart.getMonth();
+          lastLabelWeek = weekIndex + 1;
+        }
+      }
+
+      cursor.setDate(cursor.getDate() + 7);
+      weekIndex += 1;
+    }
+
+    monthsEl.style.gridTemplateColumns = 'repeat(' + weekIndex + ', var(--cc-cell))';
+    fillWidth(weekIndex);
+
+    var totals = yearData.totals || { activeDays: 0, posts: 0, commits: 0 };
+    var yearCodeFiles = 0;
+    var yearPrefix = String(yearData.year);
+    Object.keys(codeDays).forEach(function (k) {
+      if (k.slice(0, 4) === yearPrefix) yearCodeFiles += codeDays[k].length;
+    });
+
+    summaryEl.innerHTML = '';
+    var strong = document.createElement('strong');
+    strong.textContent = String(totals.activeDays + countCodeDays(yearData));
+    summaryEl.appendChild(strong);
+    summaryEl.appendChild(document.createTextNode(' 天有记录 · 文章 '));
+    var p = document.createElement('strong');
+    p.textContent = String(totals.posts);
+    summaryEl.appendChild(p);
+    summaryEl.appendChild(document.createTextNode(' 篇 · 代码 '));
+    var f = document.createElement('strong');
+    f.textContent = String(yearCodeFiles);
+    summaryEl.appendChild(f);
+    summaryEl.appendChild(document.createTextNode(' 个文件 · 提交 '));
+    var c = document.createElement('strong');
+    c.textContent = String(totals.commits);
+    summaryEl.appendChild(c);
+    summaryEl.appendChild(document.createTextNode(' 次'));
+  }
+
+  // 只写代码、没发文章也没提交的日子也算「有记录」
+  function countCodeDays(yearData) {
+    var extra = 0;
+    var yearStr = String(yearData.year);
+    Object.keys(codeDays).forEach(function (k) {
+      if (k.slice(0, 4) !== yearStr) return;
+      var info = yearData.days[k];
+      if (!info || !info.count) extra += 1;
+    });
+    return extra;
+  }
+
+  // 让热力图铺满可用宽度：先算格子尺寸，再写回 CSS 变量
+  function fillWidth(columns) {
+    var scroll = root.querySelector('.cc-scroll');
+    var weekday = root.querySelector('.cc-weekdays');
+    if (!scroll || !columns) return;
+
+    var avail = scroll.clientWidth - (weekday ? weekday.getBoundingClientRect().width + 8 : 34);
+    var cell = (avail - (columns - 1) * GAP) / columns;
+    if (!isFinite(cell) || cell > 18) cell = 18;
+    cell = Math.floor(cell * 10) / 10;
+    if (cell < 7) cell = 7;
+
+    root.style.setProperty('--cc-cell', cell + 'px');
+
+    var guard = 0;
+    while (scroll.scrollWidth > scroll.clientWidth + 1 && cell > 7) {
+      cell -= 0.5;
+      root.style.setProperty('--cc-cell', cell + 'px');
+      guard += 1;
+      if (guard > 30) break;
+    }
+  }
+
+  function renderDetail(key) {
+    var info = days[key];
+    var codeList = codeDays[key] || [];
+    detailEl.innerHTML = '';
+
+    var date = parseKey(key);
+    var head = document.createElement('div');
+    head.className = 'cc-detail-head';
+    var title = document.createElement('span');
+    title.className = 'cc-detail-date';
+    title.textContent = key + ' · ' + WEEKDAY_LABELS[date.getDay()];
+    head.appendChild(title);
+
+    var total = (info ? info.count : 0) + codeList.length;
+    var meta = document.createElement('span');
+    meta.className = 'cc-detail-meta';
+    meta.textContent = total ? total + ' 条记录' : '这天还是空白';
+    head.appendChild(meta);
+    detailEl.appendChild(head);
+
+    if (!info && !codeList.length) {
+      var empty = document.createElement('p');
+      empty.className = 'cc-detail-empty';
+      empty.textContent = '没有文章，也没有提交和代码。空白也是一天。';
+      detailEl.appendChild(empty);
+      return;
+    }
+
+    if (info && info.posts && info.posts.length) {
+      var sec = document.createElement('div');
+      sec.className = 'cc-section';
+      var h = document.createElement('span');
+      h.className = 'cc-section-title';
+      h.textContent = '文章';
+      sec.appendChild(h);
+
+      var ul = document.createElement('ul');
+      ul.className = 'cc-post-list';
+      info.posts.forEach(function (post) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = post.url;
+        a.textContent = post.title;
+        li.appendChild(a);
+        if (post.excerpt) {
+          var em = document.createElement('em');
+          em.textContent = post.excerpt;
+          li.appendChild(em);
+        }
+        ul.appendChild(li);
+      });
+      sec.appendChild(ul);
+      detailEl.appendChild(sec);
+    }
+
+    if (codeList.length) {
+      var codeSec = document.createElement('div');
+      codeSec.className = 'cc-section';
+      var codeTitle = document.createElement('span');
+      codeTitle.className = 'cc-section-title';
+      codeTitle.textContent = '代码 ' + codeList.length + ' 个文件';
+      codeSec.appendChild(codeTitle);
+
+      var codeUl = document.createElement('ul');
+      codeUl.className = 'cc-code-list';
+      codeList.forEach(function (item) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = item.url;
+        a.textContent = item.name;
+        li.appendChild(a);
+        var tag = document.createElement('span');
+        tag.className = 'cc-code-meta';
+        tag.textContent = item.lang + ' · ' + item.lines + ' 行';
+        li.appendChild(tag);
+        codeUl.appendChild(li);
+      });
+      codeSec.appendChild(codeUl);
+      detailEl.appendChild(codeSec);
+    }
+
+    if (info && info.commits && info.commits.length) {
+      var cSec = document.createElement('div');
+      cSec.className = 'cc-section';
+      var ch = document.createElement('span');
+      ch.className = 'cc-section-title';
+      ch.textContent = '源码提交';
+      cSec.appendChild(ch);
+
+      var cl = document.createElement('ul');
+      cl.className = 'cc-commit-list';
+      info.commits.forEach(function (commit) {
+        var li = document.createElement('li');
+        var code = document.createElement('code');
+        code.textContent = commit.hash;
+        li.appendChild(code);
+        var msg = document.createElement('span');
+        msg.className = 'cc-commit-msg';
+        msg.textContent = commit.msg;
+        li.appendChild(msg);
+        if (commit.files && commit.files.length) {
+          var files = document.createElement('span');
+          files.className = 'cc-commit-files';
+          var short = commit.files.map(function (f) { return f.split('/').pop(); });
+          var shown = short.slice(0, 3);
+          var total = Math.max(commit.fileCount || 0, short.length);
+          var rest = total - shown.length;
+          files.textContent = shown.join(' · ') + (rest > 0 ? ' 等 ' + total + ' 个文件' : '');
+          files.title = commit.files.slice(0, 12).join('\n') + (total > 12 ? '\n…' : '');
+          li.appendChild(files);
+        }
+        cl.appendChild(li);
+      });
+      cSec.appendChild(cl);
+      detailEl.appendChild(cSec);
+    }
+  }
+
+  function select(key, cell) {
+    var actives = weeksEl.querySelectorAll('.cc-cell.is-active');
+    for (var i = 0; i < actives.length; i++) actives[i].classList.remove('is-active');
+    if (cell) cell.classList.add('is-active');
+    renderDetail(key);
+  }
+
+  weeksEl.addEventListener('click', function (event) {
+    var cell = event.target.closest('.cc-cell');
+    if (!cell || !cell.getAttribute('data-date') || cell.disabled) return;
+    select(cell.getAttribute('data-date'), cell);
+  });
+
+  weeksEl.addEventListener('mouseover', function (event) {
+    var cell = event.target.closest('.cc-cell');
+    if (!cell || !cell.getAttribute('data-date')) return;
+    var count = Number(cell.getAttribute('data-count') || 0);
+    var date = cell.getAttribute('data-date');
+    var parsed = parseKey(date);
+    tip.textContent = date + ' ' + WEEKDAY_LABELS[parsed.getDay()] + ' · ' + (count ? count + ' 条' : '无记录');
+    var rect = cell.getBoundingClientRect();
+    tip.style.left = rect.left + rect.width / 2 + 'px';
+    tip.style.top = rect.top - 8 + 'px';
+    tip.classList.add('is-visible');
+  });
+
+  weeksEl.addEventListener('mouseout', function (event) {
+    var cell = event.target.closest('.cc-cell');
+    if (cell) tip.classList.remove('is-visible');
+  });
+
+  window.addEventListener('scroll', function () {
+    tip.classList.remove('is-visible');
+  }, { passive: true });
+
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      if (currentYearData) buildGrid(currentYearData);
+    }, 180);
+  });
+
+  if (yearEl) {
+    yearEl.addEventListener('change', function () {
+      var year = Number(yearEl.value);
+      var target = null;
+      for (var i = 0; i < allYears.length; i++) {
+        if (allYears[i].year === year) { target = allYears[i]; break; }
+      }
+      if (!target) return;
+      buildGrid(target);
+      var todayCell = weeksEl.querySelector('.cc-cell[data-date="' + todayKey + '"]');
+      if (todayCell) {
+        select(todayKey, todayCell);
+      } else {
+        var last = weeksEl.querySelectorAll('.cc-cell[data-date]');
+        if (last.length) select(last[last.length - 1].getAttribute('data-date'), last[last.length - 1]);
+        else renderDetail(target.start);
+      }
+    });
+  }
+
+  var allYears = [];
+
+  function loadJson(url) {
+    return fetch(url, { cache: 'no-store' }).then(function (res) {
+      return res.ok ? res.json() : null;
+    }).catch(function () { return null; });
+  }
+
+  function codeIndexUrl() {
+    var base = resolveDataUrl();
+    return base.replace(/contrib\.json(\?.*)?$/, 'code-index.json');
+  }
+
+  Promise.all([loadJson(resolveDataUrl()), loadJson(codeIndexUrl())])
+    .then(function (results) {
+      var payload = results[0];
+      var codePayload = results[1];
+      if (!payload) throw new Error('empty');
+
+      if (codePayload) {
+        codeDays = codePayload.days || {};
+        codeTotals = codePayload.totals || codeTotals;
+      }
+
+      allYears = (payload.years || []).filter(function (y) { return y && y.year; });
+      todayKey = payload.today || keyOf(new Date());
+      if (!allYears.length) throw new Error('empty');
+
+      if (yearEl) {
+        yearEl.innerHTML = '';
+        allYears.forEach(function (item) {
+          var opt = document.createElement('option');
+          opt.value = String(item.year);
+          opt.textContent = item.year + ' 年';
+          yearEl.appendChild(opt);
+        });
+      }
+
+      var initial = allYears[0];
+      for (var i = 0; i < allYears.length; i++) {
+        if (String(allYears[i].year) === todayKey.slice(0, 4)) { initial = allYears[i]; break; }
+      }
+      if (yearEl) yearEl.value = String(initial.year);
+
+      buildGrid(initial);
+
+      var todayCell = weeksEl.querySelector('.cc-cell[data-date="' + todayKey + '"]');
+      if (todayCell) {
+        select(todayKey, todayCell);
+      } else {
+        var last = weeksEl.querySelectorAll('.cc-cell[data-date]');
+        if (last.length) select(last[last.length - 1].getAttribute('data-date'), last[last.length - 1]);
+      }
+    })
+    .catch(function () {
+      summaryEl.textContent = '数据加载失败';
+      detailEl.innerHTML = '<p class="cc-detail-empty">没有读到 contrib.json，可能是本地还没生成过站点。</p>';
+    });
+})();

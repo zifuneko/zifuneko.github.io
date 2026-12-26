@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lcask.cpp · 2026-06-22</title>
+<meta name="robots" content="noindex">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: linear-gradient(160deg, #f7fbff 0%, #fdf6f9 100%);
+    color: #37474f;
+    font-family: 'Inter', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    min-height: 100vh;
+    padding: 28px 16px 56px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .bar {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+  }
+  .file { font-size: 1.05rem; font-weight: 800; color: #2c3e50; letter-spacing: .01em; }
+  .meta { font-size: .82rem; color: #93a5b8; margin-left: 10px; font-weight: 500; }
+  .back {
+    font-size: .82rem; color: #5d80a4; text-decoration: none;
+    border: 1px solid #e3eefa; background: #f7fafd; padding: 7px 13px; border-radius: 10px;
+    transition: all .18s ease;
+  }
+  .back:hover { background: #fff; border-color: #cfe2f5; color: #2c3e50; }
+  .code-card {
+    background: #fff; border: 1px solid #e8f1fa; border-radius: 14px;
+    box-shadow: 0 18px 40px -22px rgba(44, 62, 80, .28);
+    overflow: hidden;
+  }
+  figure.highlight { margin: 0; background: #fbfdff; }
+  figure.highlight table { width: 100%; border-collapse: collapse; }
+  figure.highlight td { border: none; padding: 0; vertical-align: top; background: none; }
+  figure.highlight td.gutter {
+    width: 1%; user-select: none; background: #f6fafd; border-right: 1px solid #eef4fa;
+  }
+  figure.highlight pre {
+    margin: 0; padding: 14px 0; font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+    font-size: 13px; line-height: 1.65; background: none; border: none; color: #3d4f63;
+    overflow-x: auto;
+  }
+  figure.highlight td.code pre { padding-left: 14px; padding-right: 18px; }
+  figure.highlight td.gutter pre { padding-left: 14px; padding-right: 12px; color: #b6c6d6; text-align: right; }
+  figure.highlight .line { display: inline-block; }
+  /* 语法着色（与站点浅色主题一致的低饱和配色） */
+  .highlight .comment, .highlight .quote { color: #9aabbd; font-style: italic; }
+  .highlight .keyword, .highlight .selector-tag, .highlight .literal, .highlight .doctag { color: #b06a9a; }
+  .highlight .string, .highlight .meta .string, .highlight .regexp, .highlight .addition { color: #4f8a6d; }
+  .highlight .number, .highlight .symbol, .highlight .bullet, .highlight .link { color: #c07b4a; }
+  .highlight .title, .highlight .section, .highlight .name, .highlight .selector-id { color: #3f6fa8; }
+  .highlight .function .title, .highlight .title.function_ { color: #3f6fa8; }
+  .highlight .type, .highlight .class .title, .highlight .built_in { color: #4a7fb5; }
+  .highlight .attr, .highlight .attribute, .highlight .variable, .highlight .template-variable { color: #7a6fae; }
+  .highlight .meta, .highlight .preprocessor { color: #8a94a6; }
+  .highlight .deletion { color: #c06565; }
+  .highlight .params { color: #4d5f73; }
+  .highlight .emphasis { font-style: italic; }
+  .highlight .strong { font-weight: 700; }
+  .foot { margin-top: 14px; font-size: .78rem; color: #a6b6c6; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="bar">
+<div><span class="file">lcask.cpp</span><span class="meta">2026-06-22 · cpp · 66 行</span></div>
+<a class="back" href="/calendar/">← 回到日历</a>
+</div>
+<div class="code-card"><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="meta">#<span class="keyword">define</span> int long long</span></span><br><span class="line"></span><br><span class="line"><span class="type">const</span> <span class="type">int</span> MAX = <span class="number">3e5</span> + <span class="number">5</span>;</span><br><span class="line">vector&lt;<span class="type">int</span>&gt; edge[MAX];</span><br><span class="line"><span class="type">int</span> n, m, cnt, dep[MAX], fa[MAX][<span class="number">30</span>], f[MAX], val[MAX], dis[MAX];</span><br><span class="line"></span><br><span class="line"><span class="keyword">struct</span> <span class="title class_">Edge</span> { <span class="type">int</span> u, v, w; } e[MAX];</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">cmp</span><span class="params">(Edge a, Edge b)</span> </span>{ <span class="keyword">return</span> a.w &gt; b.w; }</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">find</span><span class="params">(<span class="type">int</span> x)</span> </span>{ <span class="keyword">return</span> (x == f[x]) ? x : (f[x] = <span class="built_in">find</span>(f[x])); }</span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">kruskal_tree</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">1</span>; i &lt;= <span class="number">2</span> * n - <span class="number">1</span>; ++i) f[i] = i;</span><br><span class="line">    <span class="built_in">sort</span>(e + <span class="number">1</span>, e + <span class="number">1</span> + m, cmp);</span><br><span class="line"></span><br><span class="line">    cnt = n; <span class="comment">// 当前点数量</span></span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">1</span>; i &lt;= m &amp;&amp; cnt &lt; <span class="number">2</span> * n - <span class="number">1</span>; ++i)</span><br><span class="line">        <span class="keyword">if</span> (<span class="built_in">find</span>(e[i].u) != <span class="built_in">find</span>(e[i].v)) { <span class="comment">// 不连通</span></span><br><span class="line">            <span class="type">int</span> x = <span class="built_in">find</span>(e[i].u), y = <span class="built_in">find</span>(e[i].v);</span><br><span class="line">            f[x] = f[y] = ++cnt; <span class="comment">// 新点</span></span><br><span class="line">            val[cnt] = e[i].w; <span class="comment">// 边权 -&gt; 点权</span></span><br><span class="line">            edge[cnt].<span class="built_in">push_back</span>(x);</span><br><span class="line">            edge[cnt].<span class="built_in">push_back</span>(y);</span><br><span class="line">        }</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">dfs</span><span class="params">(<span class="type">int</span> u, <span class="type">int</span> <span class="keyword">pre</span>)</span> </span>{</span><br><span class="line">    dep[u] = dep[<span class="keyword">pre</span>] + <span class="number">1</span>;</span><br><span class="line">    fa[u][<span class="number">0</span>] = <span class="keyword">pre</span>;</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">1</span>; i &lt;= <span class="number">20</span>; i++) fa[u][i] = fa[fa[u][i - <span class="number">1</span>]][i - <span class="number">1</span>];</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> v : edge[u])</span><br><span class="line">        <span class="keyword">if</span>(v != <span class="keyword">pre</span>) <span class="built_in">dfs</span>(v, u);</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">LCA</span><span class="params">(<span class="type">int</span> a, <span class="type">int</span> b)</span> </span>{</span><br><span class="line">    <span class="keyword">if</span>(dep[a] &gt; dep[b]) <span class="built_in">swap</span>(a, b); </span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">20</span>; i &gt;= <span class="number">0</span>; i--)</span><br><span class="line">        <span class="keyword">if</span>(dep[fa[b][i]] &gt;= dep[a]) b = fa[b][i];</span><br><span class="line">    <span class="keyword">if</span>(a == b) <span class="keyword">return</span> a;</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">20</span>; i &gt;= <span class="number">0</span>; i--)</span><br><span class="line">        <span class="keyword">if</span>(fa[a][i] != fa[b][i])</span><br><span class="line">            a = fa[a][i], b = fa[b][i];</span><br><span class="line">    <span class="keyword">return</span> fa[a][<span class="number">0</span>];</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">signed</span> <span class="title">main</span><span class="params">()</span> </span>{</span><br><span class="line">    ios::<span class="built_in">sync_with_stdio</span>(<span class="literal">false</span>);</span><br><span class="line">    cin &gt;&gt; n &gt;&gt; m;</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">1</span>; i &lt;= m; i++) {</span><br><span class="line">        <span class="type">int</span> a, b, v;</span><br><span class="line">        cin &gt;&gt; a &gt;&gt; b &gt;&gt; v;</span><br><span class="line">        e[i] = {a, b, v};</span><br><span class="line">    }</span><br><span class="line">    <span class="built_in">kruskal_tree</span>();</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">1</span>; i &lt;= cnt; ++i) <span class="keyword">if</span>(f[i] == i) <span class="built_in">dfs</span>(i, <span class="number">0</span>);</span><br><span class="line">    <span class="type">int</span> q; cin &gt;&gt; q;</span><br><span class="line">    <span class="keyword">while</span>(q--) {</span><br><span class="line">        <span class="type">int</span> a, b;</span><br><span class="line">        cin &gt;&gt; a &gt;&gt; b;</span><br><span class="line">        <span class="keyword">if</span>(<span class="built_in">find</span>(a) != <span class="built_in">find</span>(b)) cout &lt;&lt; <span class="number">-1</span> &lt;&lt; endl;</span><br><span class="line">        <span class="keyword">else</span> cout &lt;&lt; val[<span class="built_in">LCA</span>(a, b)] &lt;&lt; endl;</span><br><span class="line">    }</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">}</span><br></pre></td></tr></table></figure></div>
+<p class="foot">zifuneko's Blog · 源码存档</p>
+</div>
+</body>
+</html>

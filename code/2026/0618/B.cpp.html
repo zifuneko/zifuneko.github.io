@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B.cpp · 2026-06-18</title>
+<meta name="robots" content="noindex">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: linear-gradient(160deg, #f7fbff 0%, #fdf6f9 100%);
+    color: #37474f;
+    font-family: 'Inter', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    min-height: 100vh;
+    padding: 28px 16px 56px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .bar {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+  }
+  .file { font-size: 1.05rem; font-weight: 800; color: #2c3e50; letter-spacing: .01em; }
+  .meta { font-size: .82rem; color: #93a5b8; margin-left: 10px; font-weight: 500; }
+  .back {
+    font-size: .82rem; color: #5d80a4; text-decoration: none;
+    border: 1px solid #e3eefa; background: #f7fafd; padding: 7px 13px; border-radius: 10px;
+    transition: all .18s ease;
+  }
+  .back:hover { background: #fff; border-color: #cfe2f5; color: #2c3e50; }
+  .code-card {
+    background: #fff; border: 1px solid #e8f1fa; border-radius: 14px;
+    box-shadow: 0 18px 40px -22px rgba(44, 62, 80, .28);
+    overflow: hidden;
+  }
+  figure.highlight { margin: 0; background: #fbfdff; }
+  figure.highlight table { width: 100%; border-collapse: collapse; }
+  figure.highlight td { border: none; padding: 0; vertical-align: top; background: none; }
+  figure.highlight td.gutter {
+    width: 1%; user-select: none; background: #f6fafd; border-right: 1px solid #eef4fa;
+  }
+  figure.highlight pre {
+    margin: 0; padding: 14px 0; font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+    font-size: 13px; line-height: 1.65; background: none; border: none; color: #3d4f63;
+    overflow-x: auto;
+  }
+  figure.highlight td.code pre { padding-left: 14px; padding-right: 18px; }
+  figure.highlight td.gutter pre { padding-left: 14px; padding-right: 12px; color: #b6c6d6; text-align: right; }
+  figure.highlight .line { display: inline-block; }
+  /* 语法着色（与站点浅色主题一致的低饱和配色） */
+  .highlight .comment, .highlight .quote { color: #9aabbd; font-style: italic; }
+  .highlight .keyword, .highlight .selector-tag, .highlight .literal, .highlight .doctag { color: #b06a9a; }
+  .highlight .string, .highlight .meta .string, .highlight .regexp, .highlight .addition { color: #4f8a6d; }
+  .highlight .number, .highlight .symbol, .highlight .bullet, .highlight .link { color: #c07b4a; }
+  .highlight .title, .highlight .section, .highlight .name, .highlight .selector-id { color: #3f6fa8; }
+  .highlight .function .title, .highlight .title.function_ { color: #3f6fa8; }
+  .highlight .type, .highlight .class .title, .highlight .built_in { color: #4a7fb5; }
+  .highlight .attr, .highlight .attribute, .highlight .variable, .highlight .template-variable { color: #7a6fae; }
+  .highlight .meta, .highlight .preprocessor { color: #8a94a6; }
+  .highlight .deletion { color: #c06565; }
+  .highlight .params { color: #4d5f73; }
+  .highlight .emphasis { font-style: italic; }
+  .highlight .strong { font-weight: 700; }
+  .foot { margin-top: 14px; font-size: .78rem; color: #a6b6c6; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="bar">
+<div><span class="file">B.cpp</span><span class="meta">2026-06-18 · cpp · 44 行</span></div>
+<a class="back" href="/calendar/">← 回到日历</a>
+</div>
+<div class="code-card"><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> int long long</span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="type">const</span> <span class="type">int</span> MAX = <span class="number">2e3</span> + <span class="number">5</span>;</span><br><span class="line"><span class="keyword">struct</span> <span class="title class_">Node</span> { <span class="type">int</span> x, id; } tmp[MAX];</span><br><span class="line"><span class="function"><span class="type">signed</span> <span class="title">main</span><span class="params">()</span> </span>{</span><br><span class="line">    ios::<span class="built_in">sync_with_stdio</span>(<span class="literal">false</span>);</span><br><span class="line">    <span class="comment">// freopen(&quot;x.out&quot;, &quot;w&quot;, stdout);</span></span><br><span class="line">    <span class="type">int</span> t; cin &gt;&gt; t;</span><br><span class="line">    <span class="keyword">while</span>(t--) {</span><br><span class="line">        <span class="type">int</span> n; cin &gt;&gt; n;</span><br><span class="line">        <span class="function">vector&lt;<span class="type">int</span>&gt; <span class="title">a</span><span class="params">(n + <span class="number">1</span>)</span>, <span class="title">b</span><span class="params">(n + <span class="number">1</span>)</span></span>;</span><br><span class="line">        <span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">1</span>; i &lt;= n; i++) cin &gt;&gt; a[i]; </span><br><span class="line">        <span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">1</span>; i &lt;= n; i++) cin &gt;&gt; b[i];</span><br><span class="line">        <span class="comment">// sort(tmp + 1, tmp + n + 1, [](Node x, Node y) {</span></span><br><span class="line">        <span class="comment">//     if(x.x != y.x) return x.x &lt; y.x;</span></span><br><span class="line">        <span class="comment">//     return x.id &lt; y.id;</span></span><br><span class="line">        <span class="comment">// });</span></span><br><span class="line">        set&lt;<span class="type">int</span>&gt; o;</span><br><span class="line">        <span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">1</span>; i &lt;= n; i++) o.<span class="built_in">insert</span>(i);</span><br><span class="line"></span><br><span class="line">        <span class="type">int</span> flag = <span class="number">0</span>;</span><br><span class="line">        <span class="function">vector&lt;<span class="type">int</span>&gt; <span class="title">p</span><span class="params">(n + <span class="number">1</span>)</span></span>;</span><br><span class="line">        <span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">1</span>; i &lt;= n; i++) {</span><br><span class="line">            <span class="type">int</span> mj = <span class="built_in">lower_bound</span>(b.<span class="built_in">begin</span>() + <span class="number">1</span>, b.<span class="built_in">end</span>(), a[i]) - b.<span class="built_in">begin</span>();</span><br><span class="line">            <span class="keyword">auto</span> it = o.<span class="built_in">lower_bound</span>(mj);</span><br><span class="line">            <span class="keyword">if</span>(it == o.<span class="built_in">end</span>()) { flag = <span class="number">1</span>; <span class="keyword">break</span>; }</span><br><span class="line">            p[i] = *it;</span><br><span class="line">            o.<span class="built_in">erase</span>(it);</span><br><span class="line">        }</span><br><span class="line">        <span class="keyword">if</span>(flag) { cout &lt;&lt; <span class="number">-1</span> &lt;&lt; endl; <span class="keyword">continue</span>; }</span><br><span class="line">        </span><br><span class="line">        <span class="type">int</span> ans = <span class="number">0</span>;</span><br><span class="line">        <span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">1</span>; i &lt;= n; i++)</span><br><span class="line">            <span class="keyword">for</span>(<span class="type">int</span> j = i + <span class="number">1</span>; j &lt;= n; j++)</span><br><span class="line">                <span class="keyword">if</span>(p[i] &gt; p[j]) ans++;</span><br><span class="line">        cout &lt;&lt; ans &lt;&lt; endl;</span><br><span class="line"></span><br><span class="line">        <span class="comment">// memset(tmp, 0, sizeof(tmp));</span></span><br><span class="line">    }</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">}</span><br></pre></td></tr></table></figure></div>
+<p class="foot">zifuneko's Blog · 源码存档</p>
+</div>
+</body>
+</html>

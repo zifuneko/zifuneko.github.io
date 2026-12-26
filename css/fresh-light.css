@@ -626,3 +626,444 @@ hr.custom-hr::after,
   display: none !important;
 }
 #local-search-results .local-search-hit-item { padding-left: 12px !important; }
+/* ==========================================================
+   贡献日历 /calendar/
+   ========================================================== */
+.cc-calendar {
+  --cc-cell: 11px;
+  --cc-gap: 3px;
+  --cc-lv0: #eef4fb;
+  --cc-lv1: #dcebfd;
+  --cc-lv2: #c2dcf7;
+  --cc-lv3: #ddc9e9;
+  --cc-lv4: #e9a9c7;
+  margin: 4px 0 8px;
+}
+.cc-calendar .cc-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.cc-calendar .cc-summary {
+  font-size: 0.88em;
+  color: #8496a8;
+  letter-spacing: 0.01em;
+}
+.cc-calendar .cc-summary strong {
+  color: #2c3e50;
+  font-weight: 800;
+  font-size: 1.06em;
+  padding: 0 1px;
+}
+.cc-calendar .cc-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76em;
+  color: #9aabbd;
+}
+.cc-calendar .cc-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2.5px;
+  display: inline-block;
+}
+.cc-calendar .cc-legend i.lv0 { background: var(--cc-lv0); }
+.cc-calendar .cc-legend i.lv1 { background: var(--cc-lv1); }
+.cc-calendar .cc-legend i.lv2 { background: var(--cc-lv2); }
+.cc-calendar .cc-legend i.lv3 { background: var(--cc-lv3); }
+.cc-calendar .cc-legend i.lv4 { background: var(--cc-lv4); }
+
+.cc-calendar .cc-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+}
+.cc-calendar .cc-scroll::-webkit-scrollbar { height: 6px; }
+.cc-calendar .cc-scroll::-webkit-scrollbar-thumb { background: #dbe7f3; border-radius: 3px; }
+
+.cc-calendar .cc-body {
+  display: flex;
+  gap: 8px;
+  min-width: max-content;
+}
+.cc-calendar .cc-weekdays {
+  display: grid;
+  grid-template-rows: repeat(7, var(--cc-cell));
+  gap: var(--cc-gap);
+  padding-top: 18px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: var(--cc-cell);
+  letter-spacing: 0.02em;
+  color: #7e93a8;
+  text-align: right;
+  flex: 0 0 auto;
+}
+/* 只保留 周一 / 周三 / 周五，靠三条锚点看清行位 */
+.cc-calendar .cc-weekdays span { visibility: hidden; }
+.cc-calendar .cc-weekdays span:nth-child(2),
+.cc-calendar .cc-weekdays span:nth-child(4),
+.cc-calendar .cc-weekdays span:nth-child(6) { visibility: visible; }
+
+.cc-calendar .cc-main { flex: 1 1 auto; }
+.cc-calendar .cc-months {
+  display: grid;
+  gap: var(--cc-gap);
+  height: 14px;
+  margin-bottom: 4px;
+  font-size: 10.5px;
+  color: #9fb0c1;
+}
+.cc-calendar .cc-month-label {
+  white-space: nowrap;
+  line-height: 14px;
+}
+.cc-calendar .cc-weeks {
+  display: flex;
+  gap: var(--cc-gap);
+}
+.cc-calendar .cc-week {
+  display: grid;
+  grid-template-rows: repeat(7, var(--cc-cell));
+  gap: var(--cc-gap);
+}
+.cc-calendar .cc-cell {
+  width: var(--cc-cell);
+  height: var(--cc-cell);
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 2.5px;
+  background: var(--cc-lv0);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+.cc-calendar .cc-cell.lv0 { background: var(--cc-lv0); }
+.cc-calendar .cc-cell.lv1 { background: var(--cc-lv1); }
+.cc-calendar .cc-cell.lv2 { background: var(--cc-lv2); }
+.cc-calendar .cc-cell.lv3 { background: var(--cc-lv3); }
+.cc-calendar .cc-cell.lv4 { background: var(--cc-lv4); }
+.cc-calendar .cc-cell:not(.cc-cell-empty):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(120, 165, 210, 0.35);
+}
+.cc-calendar .cc-cell.is-today {
+  box-shadow: inset 0 0 0 1px #9dc2e6;
+}
+.cc-calendar .cc-cell.is-active {
+  box-shadow: 0 0 0 1.5px #ffffff, 0 0 0 3px #8fbfe8;
+  transform: translateY(-1px);
+}
+.cc-calendar .cc-cell.cc-cell-empty {
+  background: #f8fbfe;
+  cursor: default;
+}
+
+.cc-calendar .cc-hint {
+  margin: 10px 0 0;
+  font-size: 0.78em;
+  color: #a6b6c6;
+}
+
+.cc-calendar .cc-detail {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border: 1px solid #e8f1fa;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #fbfdff 0%, #fdf8fb 100%);
+  min-height: 86px;
+}
+.cc-calendar .cc-detail-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.cc-calendar .cc-detail-date {
+  font-size: 1.02em;
+  font-weight: 800;
+  color: #2c3e50;
+  letter-spacing: 0.01em;
+}
+.cc-calendar .cc-detail-meta {
+  font-size: 0.8em;
+  color: #93a5b8;
+}
+.cc-calendar .cc-detail-empty {
+  margin: 10px 0 2px;
+  color: #a6b6c6;
+  font-size: 0.86em;
+}
+.cc-calendar .cc-section { margin-top: 14px; }
+.cc-calendar .cc-section-title {
+  display: block;
+  font-size: 0.74em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a9bacb;
+  margin-bottom: 6px;
+}
+.cc-calendar .cc-post-list,
+.cc-calendar .cc-commit-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cc-calendar .cc-post-list li {
+  list-style: none;
+  margin: 0;
+  padding: 5px 0;
+  border: none;
+  background: none;
+}
+.cc-calendar .cc-post-list li::before { display: none; content: none; }
+.cc-calendar .cc-post-list a {
+  color: #2c3e50;
+  font-weight: 700;
+  border-bottom: none;
+  font-size: 0.96em;
+}
+.cc-calendar .cc-post-list a:hover { color: #6ba4d9; }
+.cc-calendar .cc-post-list em {
+  display: block;
+  margin-top: 3px;
+  font-style: normal;
+  font-size: 0.82em;
+  line-height: 1.6;
+  color: #7f91a4;
+}
+.cc-calendar .cc-commit-list li {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+  border: none;
+}
+.cc-calendar .cc-commit-list li::before { display: none; content: none; }
+.cc-calendar .cc-commit-list code {
+  display: inline-block;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 0.72em;
+  color: #5d80a4;
+  background: #eef5fc;
+  border-radius: 4px;
+  padding: 1px 5px;
+  margin-right: 7px;
+  vertical-align: 1px;
+}
+.cc-calendar .cc-commit-msg {
+  font-size: 0.9em;
+  color: #3d4f63;
+}
+.cc-calendar .cc-commit-files {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.74em;
+  line-height: 1.6;
+  color: #9fb0c1;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cc-tip {
+  position: fixed;
+  transform: translate(-50%, -100%);
+  background: rgba(44, 62, 80, 0.92);
+  color: #fff;
+  font-size: 11.5px;
+  line-height: 1.4;
+  padding: 4px 9px;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 9999;
+}
+.cc-tip.is-visible { opacity: 1; }
+
+@media (max-width: 768px) {
+  .cc-calendar { --cc-cell: 10px; --cc-gap: 2.5px; }
+  .cc-calendar .cc-detail { padding: 14px; }
+}
+/* ===== 导航第 5 项（Calendar）加入后的密度收紧，避免站名与菜单重叠 ===== */
+@media (min-width: 768px) and (max-width: 1280px) {
+  #nav .menus_items .menus_item {
+    padding: 0 12px;
+  }
+  #nav .menus_items .site-page {
+    font-size: 14px;
+  }
+  #nav .menus_items .site-page i {
+    font-size: 13px;
+    margin-right: 4px;
+  }
+  #nav #blog-info .site-name {
+    font-size: 1.02em;
+  }
+  #nav #search-button {
+    padding-left: 12px;
+  }
+  #nav #search-button::before {
+    margin-right: 10px;
+  }
+}
+/* 日历页隐藏右侧栏，让 53 周热力图有足够宽度，格子不至于缩成针尖 */
+#content-inner:has(.cc-calendar) {
+  grid-template-columns: 1fr !important;
+}
+#content-inner:has(.cc-calendar) #aside-content {
+  display: none !important;
+}
+.cc-calendar .cc-months {
+  overflow: hidden;
+}
+/* 日历页把主内容列撑满（主题原本按两栏算宽度） */
+.layout:has(.cc-calendar) > div {
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+.layout:has(.cc-calendar) .container {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+/* 空格子给一点点边界，热力图在浅背景上才看得出格阵 */
+.cc-calendar .cc-cell.lv0 {
+  background: #f2f7fd;
+  box-shadow: inset 0 0 0 1px rgba(226, 238, 250, 0.95);
+}
+.cc-calendar .cc-cell.lv1 { box-shadow: none; }
+/* 年份选择器 */
+.cc-calendar .cc-top .cc-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.cc-calendar .cc-year-wrap { display: inline-flex; margin: 0; }
+.cc-calendar select.cc-year {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid #e3eefa;
+  background: #f7fafd url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%239fb0c1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center / 10px 7px;
+  color: #374151;
+  font-family: inherit;
+  font-size: 0.84em;
+  font-weight: 700;
+  line-height: 1;
+  padding: 8px 28px 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  margin: 0;
+}
+.cc-calendar select.cc-year:hover { border-color: #cfe2f5; background-color: #fbfdff; }
+.cc-calendar select.cc-year:focus {
+  outline: none;
+  border-color: #b9d7f0;
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(160, 200, 240, 0.16);
+}
+/* 图例前的「记录量」说明 */
+.cc-calendar .cc-legend-label {
+  font-size: 0.86em;
+  font-weight: 700;
+  color: #7e93a8;
+  letter-spacing: 0.02em;
+  margin-right: 2px;
+}
+.cc-calendar .cc-legend {
+  gap: 6px;
+}
+/* 图例文字统一字号：记录量 / 少 / 多 全部同号 */
+.cc-calendar .cc-legend {
+  font-size: 0.8em;
+  gap: 6px;
+}
+.cc-calendar .cc-legend .cc-legend-label,
+.cc-calendar .cc-legend span {
+  font-size: 1em;
+  line-height: 1;
+}
+.cc-calendar .cc-legend .cc-legend-label {
+  font-weight: 700;
+  color: #7e93a8;
+}
+.cc-calendar .cc-legend span { color: #9aabbd; font-weight: 500; }
+
+/* 周几说明：细、淡、留白，不再堆粗体 */
+.cc-calendar .cc-weekdays {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #a9bacb;
+  padding-right: 6px;
+}
+/* 周几改成单字小日历列：日一二三四五六，七行全标，最省地方也最好认 */
+.cc-calendar .cc-weekdays span {
+  visibility: visible !important;
+}
+.cc-calendar .cc-weekdays span:nth-child(1),
+.cc-calendar .cc-weekdays span:nth-child(7) {
+  color: #bccbd9;
+}
+/* 详情里的代码文件列表 */
+.cc-calendar .cc-code-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+.cc-calendar .cc-code-list li {
+  list-style: none;
+  margin: 0;
+  padding: 2px 0;
+  border: none;
+  background: none;
+}
+.cc-calendar .cc-code-list li::before { content: none; display: none; }
+.cc-calendar .cc-code-list a {
+  font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+  font-size: 0.86em;
+  font-weight: 600;
+  color: #2c3e50;
+  border-bottom: none;
+}
+.cc-calendar .cc-code-list a:hover { color: #6ba4d9; }
+.cc-calendar .cc-code-meta {
+  font-size: 0.74em;
+  color: #a3b4c5;
+  margin-left: 7px;
+}
+/* 可读性微调：统计文字更清晰、年份选择器与周列字号补齐 */
+.cc-calendar .cc-summary {
+  font-size: 0.94em;
+  color: #7c8fa3;
+}
+.cc-calendar .cc-summary strong {
+  color: #22303f;
+  font-weight: 800;
+}
+.cc-calendar select.cc-year {
+  font-size: 0.9em;
+  padding: 9px 30px 9px 12px;
+}
+.cc-calendar .cc-weekdays {
+  font-size: 12px;
+  color: #93a7bb;
+}
+.cc-calendar .cc-weekdays span:nth-child(1),
+.cc-calendar .cc-weekdays span:nth-child(7) {
+  color: #b7c7d7;
+}

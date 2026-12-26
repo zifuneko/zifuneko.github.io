@@ -1,0 +1,1 @@
+moon new --lib --path . --user user --name hello

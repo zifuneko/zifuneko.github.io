@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CF507D The Maths Lecture.cpp · 2026-08-31</title>
+<meta name="robots" content="noindex">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: linear-gradient(160deg, #f7fbff 0%, #fdf6f9 100%);
+    color: #37474f;
+    font-family: 'Inter', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    min-height: 100vh;
+    padding: 28px 16px 56px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .bar {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+  }
+  .file { font-size: 1.05rem; font-weight: 800; color: #2c3e50; letter-spacing: .01em; }
+  .meta { font-size: .82rem; color: #93a5b8; margin-left: 10px; font-weight: 500; }
+  .back {
+    font-size: .82rem; color: #5d80a4; text-decoration: none;
+    border: 1px solid #e3eefa; background: #f7fafd; padding: 7px 13px; border-radius: 10px;
+    transition: all .18s ease;
+  }
+  .back:hover { background: #fff; border-color: #cfe2f5; color: #2c3e50; }
+  .code-card {
+    background: #fff; border: 1px solid #e8f1fa; border-radius: 14px;
+    box-shadow: 0 18px 40px -22px rgba(44, 62, 80, .28);
+    overflow: hidden;
+  }
+  figure.highlight { margin: 0; background: #fbfdff; }
+  figure.highlight table { width: 100%; border-collapse: collapse; }
+  figure.highlight td { border: none; padding: 0; vertical-align: top; background: none; }
+  figure.highlight td.gutter {
+    width: 1%; user-select: none; background: #f6fafd; border-right: 1px solid #eef4fa;
+  }
+  figure.highlight pre {
+    margin: 0; padding: 14px 0; font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+    font-size: 13px; line-height: 1.65; background: none; border: none; color: #3d4f63;
+    overflow-x: auto;
+  }
+  figure.highlight td.code pre { padding-left: 14px; padding-right: 18px; }
+  figure.highlight td.gutter pre { padding-left: 14px; padding-right: 12px; color: #b6c6d6; text-align: right; }
+  figure.highlight .line { display: inline-block; }
+  /* 语法着色（与站点浅色主题一致的低饱和配色） */
+  .highlight .comment, .highlight .quote { color: #9aabbd; font-style: italic; }
+  .highlight .keyword, .highlight .selector-tag, .highlight .literal, .highlight .doctag { color: #b06a9a; }
+  .highlight .string, .highlight .meta .string, .highlight .regexp, .highlight .addition { color: #4f8a6d; }
+  .highlight .number, .highlight .symbol, .highlight .bullet, .highlight .link { color: #c07b4a; }
+  .highlight .title, .highlight .section, .highlight .name, .highlight .selector-id { color: #3f6fa8; }
+  .highlight .function .title, .highlight .title.function_ { color: #3f6fa8; }
+  .highlight .type, .highlight .class .title, .highlight .built_in { color: #4a7fb5; }
+  .highlight .attr, .highlight .attribute, .highlight .variable, .highlight .template-variable { color: #7a6fae; }
+  .highlight .meta, .highlight .preprocessor { color: #8a94a6; }
+  .highlight .deletion { color: #c06565; }
+  .highlight .params { color: #4d5f73; }
+  .highlight .emphasis { font-style: italic; }
+  .highlight .strong { font-weight: 700; }
+  .foot { margin-top: 14px; font-size: .78rem; color: #a6b6c6; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="bar">
+<div><span class="file">CF507D The Maths Lecture.cpp</span><span class="meta">2026-08-31 · cpp · 32 行</span></div>
+<a class="back" href="/calendar/">← 回到日历</a>
+</div>
+<div class="code-card"><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="meta">#<span class="keyword">define</span> int long long</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> N <span class="number">1010</span></span></span><br><span class="line"><span class="type">int</span> n,k,mod,dp[N][N][<span class="number">2</span>],w[N] = {<span class="number">1</span>};</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">dfs</span><span class="params">(<span class="type">int</span> pos,<span class="type">int</span> rem,<span class="type">bool</span> sta)</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="keyword">if</span>(pos == n + <span class="number">1</span>) <span class="keyword">return</span> sta;</span><br><span class="line">    <span class="keyword">else</span> <span class="keyword">if</span>(dp[pos][rem][sta] != <span class="number">-1</span>) <span class="keyword">return</span> dp[pos][rem][sta];</span><br><span class="line"></span><br><span class="line">    <span class="type">int</span> ans = <span class="number">0</span>;</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i = (pos == n);i &lt;= <span class="number">9</span>;++i) {</span><br><span class="line">        <span class="type">int</span> res = (rem + i * w[pos - <span class="number">1</span>]) % k;</span><br><span class="line">        ans = (ans + <span class="built_in">dfs</span>(pos + <span class="number">1</span>,res,sta || (res == <span class="number">0</span> &amp;&amp; (rem &gt; <span class="number">0</span> || i &gt; <span class="number">0</span>)))) % mod;</span><br><span class="line">    }</span><br><span class="line">    <span class="keyword">return</span> dp[pos][rem][sta] = ans;</span><br><span class="line">}</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">work</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="built_in">memset</span>(dp,<span class="number">-1</span>,<span class="keyword">sizeof</span>(dp));</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">1</span>;i &lt;= n;++i) w[i] = (<span class="number">10</span> * w[i - <span class="number">1</span>]) % k;</span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">dfs</span>(<span class="number">1</span>,<span class="number">0</span>,<span class="literal">false</span>);</span><br><span class="line">}</span><br><span class="line"><span class="function"><span class="type">signed</span> <span class="title">main</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    ios::<span class="built_in">sync_with_stdio</span>(<span class="literal">false</span>);</span><br><span class="line"></span><br><span class="line">    cin&gt;&gt;n&gt;&gt;k&gt;&gt;mod;</span><br><span class="line">    cout&lt;&lt;<span class="built_in">work</span>()&lt;&lt;endl;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">}</span><br></pre></td></tr></table></figure></div>
+<p class="foot">zifuneko's Blog · 源码存档</p>
+</div>
+</body>
+</html>
