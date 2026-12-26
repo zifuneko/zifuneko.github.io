@@ -1,0 +1,13 @@
+/* 文章与页面标题使用本地衬线字体栈 */
+.post-title,
+#article-container {
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+}
+
+/* 代码块继续使用主题等宽字体，避免被衬线字体覆盖 */
+#article-container code,
+#article-container pre,
+#article-container kbd,
+#article-container samp {
+  font-family: var(--code-font-family), "Cascadia Code", Consolas, Monaco, "Courier New", monospace;
+}
