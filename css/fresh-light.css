@@ -292,9 +292,22 @@
 }
 
 #nav #blog-info .site-name {
-  color: #374151 !important;
+  color: transparent !important;
   font-weight: 700;
   letter-spacing: 0.02em;
+  background-image: linear-gradient(100deg, #5d90d3 0%, #8d81c3 54%, #df8fb4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: filter 0.2s ease;
+}
+
+/* 渐变文字靠 text-fill-color 上色，hover 时不再变黑，只轻微提亮 */
+#nav #blog-info:hover .site-name,
+#page-header.nav-fixed #nav #blog-info:hover .site-name {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  filter: brightness(1.05) saturate(1.06);
 }
 
 #nav a:hover,
