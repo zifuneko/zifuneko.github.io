@@ -59,7 +59,7 @@
   font-style: normal;
   font-weight: 900;
   font-display: swap;
-  src: url("/fonts/sf-pro-display-black-latin.woff2") format("woff2");
+  src: url("/fonts/sf-pro-display-black-latin.woff2?v=1") format("woff2");
   unicode-range: U+0000-024F, U+02B0-02FF, U+0300-036F, U+2000-206F, U+20A0-20BF,
     U+2100-214F, U+2190-21FF, U+2200-22FF, U+2C60-2C7F, U+A720-A7FF;
 }
@@ -1245,6 +1245,7 @@ hr.custom-hr::after,
 .cc-calendar .cc-weekdays span:nth-child(7) {
   color: #b7c7d7;
 }
+
 
 
 
