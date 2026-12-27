@@ -199,13 +199,13 @@
   font-weight: 900 !important;
   letter-spacing: 0.03em;
   line-height: 1.2 !important;
-  color: #86b6dd;
+  color: #7cbeef;
   text-shadow: none !important;
-  background-image: linear-gradient(100deg, #8cbde4 0%, #a8d0ee 30%, #d2b3dc 62%, #f4b4c5 100%);
+  background-image: linear-gradient(100deg, #7cc7f7 0%, #b0dbf9 32%, #f5b3d6 70%, #ffa8bd 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 6px 16px rgba(140, 189, 228, 0.18));
+  filter: drop-shadow(0 1px 3px rgba(120, 170, 220, 0.16));
 }
 
 #page-header #site-info::after {
@@ -295,7 +295,7 @@
   color: transparent !important;
   font-weight: 700;
   letter-spacing: 0.02em;
-  background-image: linear-gradient(100deg, #5d90d3 0%, #8d81c3 54%, #df8fb4 100%);
+  background-image: linear-gradient(100deg, #7fa9dd 0%, #a89dd0 54%, #ecb0cb 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
