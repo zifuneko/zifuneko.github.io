@@ -46,6 +46,16 @@
     return date.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (d < 10 ? '0' + d : d);
   }
 
+  // 构建时间 → 「2026 年 12 月 27 日 11:05」，告诉读者这份数据是何时统计的
+  function formatStamp(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var mm = d.getMinutes();
+    var hh = d.getHours();
+    return d.getFullYear() + ' 年 ' + (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日 ' +
+      (hh < 10 ? '0' + hh : hh) + ':' + (mm < 10 ? '0' + mm : mm);
+  }
+
   // 一天里三块内容的加权贡献值
   function scoreOf(info, codeList) {
     var posts = info && info.posts ? info.posts.length : 0;
@@ -85,6 +95,7 @@
   var summaryEl = document.getElementById('cc-summary');
   var detailEl = document.getElementById('cc-detail');
   var yearEl = document.getElementById('cc-year');
+  var updatedEl = document.getElementById('cc-updated');
   var tip = document.createElement('div');
   tip.className = 'cc-tip';
   document.body.appendChild(tip);
@@ -528,6 +539,11 @@
       allYears = (payload.years || []).filter(function (y) { return y && y.year; });
       todayKey = payload.today || keyOf(new Date());
       if (!allYears.length) throw new Error('empty');
+
+      if (updatedEl && payload.generatedAt) {
+        var stamp = formatStamp(payload.generatedAt);
+        if (stamp) updatedEl.textContent = '数据更新于 ' + stamp;
+      }
 
       if (yearEl) {
         yearEl.innerHTML = '';

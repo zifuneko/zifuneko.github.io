@@ -792,6 +792,16 @@ hr.custom-hr::after,
 .cc-calendar .cc-legend i.lv3 { background: var(--cc-lv3); }
 .cc-calendar .cc-legend i.lv4 { background: var(--cc-lv4); }
 
+/* 日历下方的数据快照时间 */
+.cc-calendar .cc-updated {
+  margin: -6px 0 12px;
+  text-align: right;
+  font-size: 0.78em;
+  color: #9aabbd;
+  letter-spacing: 0.02em;
+}
+.cc-calendar .cc-updated:empty { display: none; }
+
 .cc-calendar .cc-scroll {
   overflow-x: auto;
   overflow-y: hidden;
