@@ -55,6 +55,30 @@
   var currentYearData = null;
   var codeDays = {};
   var codeTotals = { files: 0, lines: 0, days: 0 };
+  var currentKey = '';
+
+  // 记住当前看的是哪天：写进 #hash，从代码页返回或刷新后还能回到同一天
+  function readHashKey() {
+    var raw = String(location.hash || '').replace(/^#/, '');
+    return /^\d{4}-\d{2}-\d{2}$/.test(raw) ? raw : '';
+  }
+
+  function writeHashKey(key) {
+    if (!key) return;
+    try {
+      if (location.hash !== '#' + key) history.replaceState(null, '', '#' + key);
+    } catch (err) {}
+  }
+
+  function cellOf(key) {
+    if (!key) return null;
+    return weeksEl.querySelector('.cc-cell[data-date="' + key + '"]');
+  }
+
+  function restoreActive() {
+    var cell = cellOf(currentKey);
+    if (cell) cell.classList.add('is-active');
+  }
 
   function codeCountOf(key) {
     var list = codeDays[key];
@@ -344,7 +368,9 @@
     var actives = weeksEl.querySelectorAll('.cc-cell.is-active');
     for (var i = 0; i < actives.length; i++) actives[i].classList.remove('is-active');
     if (cell) cell.classList.add('is-active');
+    currentKey = key || '';
     renderDetail(key);
+    writeHashKey(currentKey);
   }
 
   weeksEl.addEventListener('click', function (event) {
@@ -379,7 +405,10 @@
   window.addEventListener('resize', function () {
     if (resizeTimer) clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
-      if (currentYearData) buildGrid(currentYearData);
+      if (currentYearData) {
+        buildGrid(currentYearData);
+        restoreActive();
+      }
     }, 180);
   });
 
@@ -404,6 +433,28 @@
   }
 
   var allYears = [];
+
+  // 同页内改 hash（比如粘贴 /calendar/#2024-11-03）也要切到那一天，不用整页重载
+  window.addEventListener('hashchange', function () {
+    var key = readHashKey();
+    if (!key || !allYears.length) return;
+    var year = Number(key.slice(0, 4));
+    var target = null;
+    for (var i = 0; i < allYears.length; i++) {
+      if (Number(allYears[i].year) === year) { target = allYears[i]; break; }
+    }
+    if (!target) return;
+    if (!currentYearData || Number(currentYearData.year) !== year) {
+      if (yearEl) yearEl.value = String(year);
+      buildGrid(target);
+    }
+    var cell = cellOf(key);
+    if (!cell) {
+      buildGrid(target);
+      cell = cellOf(key);
+    }
+    if (cell) select(key, cell);
+  });
 
   function loadJson(url) {
     return fetch(url, { cache: 'no-store' }).then(function (res) {
@@ -441,21 +492,28 @@
         });
       }
 
+      var wantedKey = readHashKey();
+      var wantedYear = wantedKey ? Number(wantedKey.slice(0, 4)) : Number(todayKey.slice(0, 4));
+
       var initial = allYears[0];
       for (var i = 0; i < allYears.length; i++) {
-        if (String(allYears[i].year) === todayKey.slice(0, 4)) { initial = allYears[i]; break; }
+        if (Number(allYears[i].year) === wantedYear) { initial = allYears[i]; break; }
       }
       if (yearEl) yearEl.value = String(initial.year);
 
       buildGrid(initial);
 
-      var todayCell = weeksEl.querySelector('.cc-cell[data-date="' + todayKey + '"]');
-      if (todayCell) {
-        select(todayKey, todayCell);
-      } else {
+      // 优先回到 hash 里记的那天，其次今天，再退到本年最后一个可点格子
+      var targetCell = cellOf(wantedKey) || cellOf(todayKey);
+      var targetKey = targetCell ? targetCell.getAttribute('data-date') : '';
+      if (!targetCell) {
         var last = weeksEl.querySelectorAll('.cc-cell[data-date]');
-        if (last.length) select(last[last.length - 1].getAttribute('data-date'), last[last.length - 1]);
+        if (last.length) {
+          targetCell = last[last.length - 1];
+          targetKey = targetCell.getAttribute('data-date');
+        }
       }
+      if (targetCell) select(targetKey, targetCell);
     })
     .catch(function () {
       summaryEl.textContent = '数据加载失败';
