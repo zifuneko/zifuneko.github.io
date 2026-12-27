@@ -1259,3 +1259,31 @@ hr.custom-hr::after,
 
 
 
+
+/* ---------- 标签胶囊：统一成站点浅蓝粉，压掉主题随机色与字号 ---------- */
+.tag-cloud-list a,
+.card-tag-cloud a {
+  font-size: 13.5px !important;
+  line-height: 1.6 !important;
+  padding: 5px 15px !important;
+  margin: 6px 5px !important;
+  border-radius: 999px !important;
+  border: 1px solid #dbe8f5 !important;
+  background: #eef4fb !important;
+  color: #4a6f9c !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  -webkit-transition: transform .18s ease, background-color .22s ease, color .22s ease, border-color .22s ease, box-shadow .22s ease;
+  transition: transform .18s ease, background-color .22s ease, color .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.tag-cloud-list a:hover,
+.card-tag-cloud a:hover {
+  background: linear-gradient(132deg, #7fb0ea 0%, #a99bd6 58%, #e6a8c6 100%) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 22px -14px rgba(61, 110, 169, 0.7) !important;
+}
+/* 主题自带的扫光与整体缩放在浅色胶囊上会显脏，关掉 */
+.tag-cloud-list a::before { display: none !important; }
+.tag-cloud-list:hover a:not(:hover) { opacity: 1 !important; transform: none !important; }
