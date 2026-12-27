@@ -5,13 +5,156 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>_verify_tables.py · 2025-09-18</title>
 <meta name="robots" content="noindex">
+<link rel="preload" href="/fonts/droid-sans-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/harmonyos-sans-sc-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/sf-pro-display-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  /* 与主站同一套字体：英文 SF Pro、中文苹方（都是自托管），Inter 作西文备用，代码 JetBrains Mono */
+  @font-face {
+    font-family: "SF Pro Display";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/sf-pro-display-regular.woff2") format("woff2");
+    unicode-range: U+0000-024F, U+02B0-02FF, U+0300-036F, U+2000-206F, U+20A0-20BF,
+      U+2100-214F, U+2190-21FF, U+2200-22FF, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "SF Pro Display";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("/fonts/sf-pro-display-medium.woff2") format("woff2");
+    unicode-range: U+0000-024F, U+02B0-02FF, U+0300-036F, U+2000-206F, U+20A0-20BF,
+      U+2100-214F, U+2190-21FF, U+2200-22FF, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "SF Pro Display";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("/fonts/sf-pro-display-semibold.woff2") format("woff2");
+    unicode-range: U+0000-024F, U+02B0-02FF, U+0300-036F, U+2000-206F, U+20A0-20BF,
+      U+2100-214F, U+2190-21FF, U+2200-22FF, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "SF Pro Display";
+    font-style: normal;
+    font-weight: 700 900;
+    font-display: swap;
+    src: url("/fonts/sf-pro-display-bold.woff2") format("woff2");
+    unicode-range: U+0000-024F, U+02B0-02FF, U+0300-036F, U+2000-206F, U+20A0-20BF,
+      U+2100-214F, U+2190-21FF, U+2200-22FF, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "HarmonyOS Sans SC";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/harmonyos-sans-sc-regular.woff2") format("woff2");
+    unicode-range: U+2E80-2EFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF,
+      U+FE30-FE4F, U+FF00-FFEF;
+  }
+  @font-face {
+    font-family: "HarmonyOS Sans SC";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("/fonts/harmonyos-sans-sc-medium.woff2") format("woff2");
+    unicode-range: U+2E80-2EFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF,
+      U+FE30-FE4F, U+FF00-FFEF;
+  }
+  @font-face {
+    font-family: "HarmonyOS Sans SC";
+    font-style: normal;
+    font-weight: 600 900;
+    font-display: swap;
+    src: url("/fonts/harmonyos-sans-sc-bold.woff2") format("woff2");
+    unicode-range: U+2E80-2EFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF,
+      U+FE30-FE4F, U+FF00-FFEF;
+  }
+  @font-face {
+    font-family: "PingFang SC";
+    font-style: normal;
+    font-weight: 400 500;
+    font-display: swap;
+    src: url("/fonts/pingfang-sc-regular.woff2") format("woff2");
+    unicode-range: U+2E80-2EFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF,
+      U+FE30-FE4F, U+FF00-FFEF;
+  }
+  @font-face {
+    font-family: "PingFang SC";
+    font-style: normal;
+    font-weight: 600 900;
+    font-display: swap;
+    src: url("/fonts/pingfang-sc-bold.woff2") format("woff2");
+    unicode-range: U+2E80-2EFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF,
+      U+FE30-FE4F, U+FF00-FFEF;
+  }
+  @font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+      U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+      U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/fonts/inter-latin-ext-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+      U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+      U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+          @font-face {
+    font-family: "Droid Sans Mono";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/droid-sans-mono-latin.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Noto Sans SC";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/noto-sans-sc-code-regular.woff2?v=2") format("woff2");
+  unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
+  }
+  
+  @font-face {
+    font-family: "JetBrains Mono";
+    font-style: normal;
+    font-weight: 100 800;
+    font-display: swap;
+    src: url("/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+      U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+      U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "JetBrains Mono";
+    font-style: normal;
+    font-weight: 100 800;
+    font-display: swap;
+    src: url("/fonts/jetbrains-mono-latin-ext-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+      U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+      U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     background: linear-gradient(160deg, #f7fbff 0%, #fdf6f9 100%);
     color: #37474f;
-    font-family: 'Inter', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-family: 'SF Pro Display', 'Inter', 'HarmonyOS Sans SC', 'PingFang SC', 'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
     min-height: 100vh;
     padding: 28px 16px 56px;
   }
@@ -22,6 +165,19 @@
   }
   .file { font-size: 1.05rem; font-weight: 800; color: #2c3e50; letter-spacing: .01em; }
   .meta { font-size: .82rem; color: #93a5b8; margin-left: 10px; font-weight: 500; }
+  .lang-tag {
+    display: inline-block; padding: 2px 9px 3px; border-radius: 999px;
+    font-size: .74rem; font-weight: 700; letter-spacing: .02em;
+    line-height: 1.35; vertical-align: 1px;
+    background: #eaeff5; color: #6f8296;
+  }
+  .lt-cpp { background: #e2eefc; color: #3d6ea9; }
+  .lt-c { background: #e7ebf9; color: #4d5f9e; }
+  .lt-py { background: #dcf3ee; color: #2f8377; }
+  .lt-mbt { background: #f9e6f1; color: #9c5380; }
+  .lt-web { background: #fcecd7; color: #a3701f; }
+  .lt-text { background: #eae6f7; color: #615798; }
+  .lt-data { background: #e5f0f3; color: #3f707f; }
   .back {
     font-size: .82rem; color: #5d80a4; text-decoration: none;
     border: 1px solid #e3eefa; background: #f7fafd; padding: 7px 13px; border-radius: 10px;
@@ -33,20 +189,29 @@
     box-shadow: 0 18px 40px -22px rgba(44, 62, 80, .28);
     overflow: hidden;
   }
-  figure.highlight { margin: 0; background: #fbfdff; }
-  figure.highlight table { width: 100%; border-collapse: collapse; }
-  figure.highlight td { border: none; padding: 0; vertical-align: top; background: none; }
-  figure.highlight td.gutter {
-    width: 1%; user-select: none; background: #f6fafd; border-right: 1px solid #eef4fa;
-  }
+  figure.highlight { margin: 0; background: #fbfdff; display: block; }
+  figure.highlight table { width: 100%; border-collapse: collapse; display: block; }
+  figure.highlight tbody, figure.highlight tr, figure.highlight td { display: block; width: auto; }
+  figure.highlight td { border: none; padding: 0; background: none; }
+  /* 行号列改为 CSS 计数器：超长行才能自然折行并对齐 */
+  figure.highlight td.gutter { display: none; }
   figure.highlight pre {
-    margin: 0; padding: 14px 0; font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+    margin: 0; padding: 14px 20px 18px 62px; font-family: 'Droid Sans Mono', 'JetBrains Mono', 'Cascadia Code', Consolas, 'Noto Sans SC', 'Source Han Sans SC', monospace;
     font-size: 13px; line-height: 1.65; background: none; border: none; color: #3d4f63;
-    overflow-x: auto;
   }
-  figure.highlight td.code pre { padding-left: 14px; padding-right: 18px; }
-  figure.highlight td.gutter pre { padding-left: 14px; padding-right: 12px; color: #b6c6d6; text-align: right; }
-  figure.highlight .line { display: inline-block; }
+  figure.highlight td.code pre { counter-reset: line; }
+  figure.highlight .line {
+    display: block; position: relative;
+    counter-increment: line;
+    white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;
+  }
+  figure.highlight .line::before {
+    content: counter(line);
+    position: absolute; left: -46px; top: 0; width: 36px;
+    text-align: right; color: #b6c6d6;
+    user-select: none; pointer-events: none;
+  }
+  figure.highlight br { display: none; }
   /* 语法着色（与站点浅色主题一致的低饱和配色） */
   .highlight .comment, .highlight .quote { color: #9aabbd; font-style: italic; }
   .highlight .keyword, .highlight .selector-tag, .highlight .literal, .highlight .doctag { color: #b06a9a; }
@@ -67,7 +232,7 @@
 <body>
 <div class="wrap">
 <div class="bar">
-<div><span class="file">_verify_tables.py</span><span class="meta">2025-09-18 · python · 175 行 · 5.6 KB</span></div>
+<div><span class="file">_verify_tables.py</span><span class="meta">2025-09-18 · <span class="lang-tag lt-py">Python</span> · 175 行 · 5.6 KB</span></div>
 <a class="back" href="/calendar/#2025-09-18">← 回到日历</a>
 </div>
 <div class="code-card"><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br><span class="line">173</span><br><span class="line">174</span><br><span class="line">175</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># -*- coding: utf-8 -*-</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;复核 迷惑使用.md 中各表格数字：头文件/freopen/fstream/cin-scanf/endl-newline/define-int&quot;&quot;&quot;</span></span><br><span class="line"><span class="keyword">import</span> os, re, collections, json</span><br><span class="line"></span><br><span class="line">root = <span class="string">r&quot;F:\Code\Cpp\2025\NX-s&quot;</span></span><br><span class="line">players = <span class="built_in">sorted</span>([d <span class="keyword">for</span> d <span class="keyword">in</span> os.<span class="title function_ invoke__">listdir</span>(root) <span class="keyword">if</span> re.<span class="title function_ invoke__">fullmatch</span>(<span class="string">r&quot;NX-S\d{5}&quot;</span>, d)])</span><br><span class="line">files = []</span><br><span class="line"><span class="keyword">for</span> p <span class="keyword">in</span> players:</span><br><span class="line">    <span class="keyword">for</span> prob <span class="keyword">in</span> (<span class="string">&quot;club&quot;</span>, <span class="string">&quot;employ&quot;</span>, <span class="string">&quot;replace&quot;</span>, <span class="string">&quot;road&quot;</span>):</span><br><span class="line">        f = os.<span class="property">path</span>.<span class="title function_ invoke__">join</span>(root, p, prob, prob + <span class="string">&quot;.cpp&quot;</span>)</span><br><span class="line">        <span class="keyword">if</span> os.<span class="property">path</span>.<span class="title function_ invoke__">exists</span>(f):</span><br><span class="line">            files.<span class="title function_ invoke__">append</span>((p, prob, f))</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">read</span>(<span class="params">path</span>):</span><br><span class="line">    <span class="keyword">for</span> enc <span class="keyword">in</span> (<span class="string">&quot;utf-8-sig&quot;</span>, <span class="string">&quot;gbk&quot;</span>):</span><br><span class="line">        <span class="keyword">try</span>:</span><br><span class="line">            <span class="keyword">with</span> <span class="built_in">open</span>(path, encoding=enc) <span class="keyword">as</span> fh:</span><br><span class="line">                <span class="keyword">return</span> fh.<span class="title function_ invoke__">read</span>()</span><br><span class="line">        <span class="keyword">except</span> UnicodeDecodeError:</span><br><span class="line">            <span class="keyword">continue</span></span><br><span class="line">    <span class="keyword">with</span> <span class="built_in">open</span>(path, encoding=<span class="string">&quot;utf-8&quot;</span>, errors=<span class="string">&quot;replace&quot;</span>) <span class="keyword">as</span> fh:</span><br><span class="line">        <span class="keyword">return</span> fh.<span class="title function_ invoke__">read</span>()</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">strip_comments</span>(<span class="params">code</span>):</span><br><span class="line">    code = re.<span class="title function_ invoke__">sub</span>(<span class="string">r&quot;//[^\n]*&quot;</span>, <span class="string">&quot;&quot;</span>, code)</span><br><span class="line">    code = re.<span class="title function_ invoke__">sub</span>(<span class="string">r&quot;/\*.*?\*/&quot;</span>, <span class="string">&quot;&quot;</span>, code, flags=re.<span class="property">S</span>)</span><br><span class="line">    <span class="keyword">return</span> code</span><br><span class="line"></span><br><span class="line"><span class="comment"># ---------- 1. 头文件 ----------</span></span><br><span class="line">hdr = collections.<span class="title function_ invoke__">Counter</span>()  <span class="comment"># (prob, type)</span></span><br><span class="line">hdr_players = collections.<span class="title function_ invoke__">defaultdict</span>(<span class="built_in">list</span>)</span><br><span class="line"><span class="keyword">for</span> p, prob, f <span class="keyword">in</span> files:</span><br><span class="line">    code = read(f)</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> code.<span class="title function_ invoke__">strip</span>():</span><br><span class="line">        <span class="keyword">continue</span></span><br><span class="line">    head = code[:<span class="number">600</span>]</span><br><span class="line">    has_bits = <span class="string">&quot;bits/stdc++.h&quot;</span> <span class="keyword">in</span> head</span><br><span class="line">    has_io = <span class="string">&quot;#include &lt;iostream&gt;&quot;</span> <span class="keyword">in</span> head <span class="keyword">or</span> <span class="string">&#x27;#include &lt;iostream&gt;&#x27;</span> <span class="keyword">in</span> head <span class="keyword">or</span> <span class="string">&quot;include &lt;iostream&gt;&quot;</span> <span class="keyword">in</span> head</span><br><span class="line">    has_cstdio = <span class="string">&quot;cstdio&quot;</span> <span class="keyword">in</span> head</span><br><span class="line">    has_fstream = <span class="string">&quot;fstream&quot;</span> <span class="keyword">in</span> head</span><br><span class="line">    bad1 = <span class="string">&quot;bits/bits/stdc++.h&quot;</span> <span class="keyword">in</span> head</span><br><span class="line">    bad2 = <span class="string">&quot;bist/stdc++.h&quot;</span> <span class="keyword">in</span> head</span><br><span class="line">    <span class="keyword">if</span> bad1 <span class="keyword">or</span> bad2:</span><br><span class="line">        t = <span class="string">&quot;错误头文件&quot;</span></span><br><span class="line">    <span class="keyword">elif</span> has_bits:</span><br><span class="line">        t = <span class="string">&quot;bits&quot;</span></span><br><span class="line">    <span class="keyword">elif</span> has_io <span class="keyword">and</span> has_cstdio:</span><br><span class="line">        t = <span class="string">&quot;iostream+cstdio&quot;</span></span><br><span class="line">    <span class="keyword">elif</span> has_io:</span><br><span class="line">        t = <span class="string">&quot;iostream&quot;</span></span><br><span class="line">    <span class="keyword">else</span>:</span><br><span class="line">        t = <span class="string">&quot;其他&quot;</span></span><br><span class="line">    hdr[(prob, t)] += <span class="number">1</span></span><br><span class="line">    hdr_players[t].<span class="title function_ invoke__">append</span>(p + <span class="string">&quot;/&quot;</span> + prob)</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;== 头文件 ==&quot;</span>)</span><br><span class="line"><span class="keyword">for</span> t <span class="keyword">in</span> (<span class="string">&quot;bits&quot;</span>, <span class="string">&quot;iostream&quot;</span>, <span class="string">&quot;iostream+cstdio&quot;</span>, <span class="string">&quot;其他&quot;</span>, <span class="string">&quot;错误头文件&quot;</span>):</span><br><span class="line">    row = {pr: hdr[(pr, t)] <span class="keyword">for</span> pr <span class="keyword">in</span> (<span class="string">&quot;club&quot;</span>, <span class="string">&quot;employ&quot;</span>, <span class="string">&quot;replace&quot;</span>, <span class="string">&quot;road&quot;</span>)}</span><br><span class="line">    <span class="built_in">print</span>(t, row, <span class="string">&quot;total&quot;</span>, <span class="built_in">sum</span>(row.<span class="title function_ invoke__">values</span>()))</span><br><span class="line">    <span class="keyword">if</span> t <span class="keyword">in</span> (<span class="string">&quot;其他&quot;</span>, <span class="string">&quot;iostream+cstdio&quot;</span>):</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&quot;   files:&quot;</span>, hdr_players[t])</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;readable total:&quot;</span>, <span class="built_in">sum</span>(<span class="built_in">sum</span>(hdr[(pr, t)] <span class="keyword">for</span> t <span class="keyword">in</span> (<span class="string">&quot;bits&quot;</span>, <span class="string">&quot;iostream&quot;</span>, <span class="string">&quot;iostream+cstdio&quot;</span>, <span class="string">&quot;其他&quot;</span>, <span class="string">&quot;错误头文件&quot;</span>)) <span class="keyword">for</span> pr <span class="keyword">in</span> (<span class="string">&quot;club&quot;</span>, <span class="string">&quot;employ&quot;</span>, <span class="string">&quot;replace&quot;</span>, <span class="string">&quot;road&quot;</span>)))</span><br><span class="line"></span><br><span class="line"><span class="comment"># ---------- 2. 输入输出方式 ----------</span></span><br><span class="line">io = collections.<span class="title function_ invoke__">Counter</span>()</span><br><span class="line">io_players = collections.<span class="title function_ invoke__">defaultdict</span>(<span class="built_in">list</span>)</span><br><span class="line"><span class="keyword">for</span> p, prob, f <span class="keyword">in</span> files:</span><br><span class="line">    code = strip_comments(read(f))</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> code.<span class="title function_ invoke__">strip</span>():</span><br><span class="line">        <span class="keyword">continue</span></span><br><span class="line">    has_cin = re.<span class="title function_ invoke__">search</span>(<span class="string">r&quot;\bcin\b&quot;</span>, code) <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span></span><br><span class="line">    has_scanf = re.<span class="title function_ invoke__">search</span>(<span class="string">r&quot;\bscanf\b&quot;</span>, code) <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span></span><br><span class="line">    <span class="keyword">if</span> has_cin <span class="keyword">and</span> has_scanf:</span><br><span class="line">        t = <span class="string">&quot;混用&quot;</span></span><br><span class="line">    <span class="keyword">elif</span> has_cin:</span><br><span class="line">        t = <span class="string">&quot;cin&quot;</span></span><br><span class="line">    <span class="keyword">elif</span> has_scanf:</span><br><span class="line">        t = <span class="string">&quot;scanf&quot;</span></span><br><span class="line">    <span class="keyword">else</span>:</span><br><span class="line">        t = <span class="string">&quot;都不用&quot;</span></span><br><span class="line">    io[t] += <span class="number">1</span></span><br><span class="line">    io_players[t].<span class="title function_ invoke__">append</span>(p + <span class="string">&quot;/&quot;</span> + prob)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;\n== 输入输出方式 ==&quot;</span>)</span><br><span class="line"><span class="keyword">for</span> t <span class="keyword">in</span> (<span class="string">&quot;cin&quot;</span>, <span class="string">&quot;scanf&quot;</span>, <span class="string">&quot;混用&quot;</span>, <span class="string">&quot;都不用&quot;</span>):</span><br><span class="line">    <span class="built_in">print</span>(t, io[t])</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;混用 files:&quot;</span>, io_players[<span class="string">&quot;混用&quot;</span>])</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;都不用 files:&quot;</span>, io_players[<span class="string">&quot;都不用&quot;</span>])</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;sum:&quot;</span>, <span class="built_in">sum</span>(io.<span class="title function_ invoke__">values</span>()))</span><br><span class="line"></span><br><span class="line"><span class="comment"># 人数（去重）</span></span><br><span class="line">io_person = collections.<span class="title function_ invoke__">defaultdict</span>(<span class="built_in">set</span>)</span><br><span class="line"><span class="keyword">for</span> p, prob, f <span class="keyword">in</span> files:</span><br><span class="line">    code = strip_comments(read(f))</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> code.<span class="title function_ invoke__">strip</span>():</span><br><span class="line">        <span class="keyword">continue</span></span><br><span class="line">    has_cin = re.<span class="title function_ invoke__">search</span>(<span class="string">r&quot;\bcin\b&quot;</span>, code) <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span></span><br><span class="line">    has_scanf = re.<span class="title function_ invoke__">search</span>(<span class="string">r&quot;\bscanf\b&quot;</span>, code) <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span></span><br><span class="line">    <span class="keyword">if</span> has_cin <span class="keyword">and</span> has_scanf:</span><br><span class="line">        io_person[<span class="string">&quot;混用&quot;</span>].<span class="title function_ invoke__">add</span>(p)</span><br><span class="line">    <span class="keyword">elif</span> has_cin:</span><br><span class="line">        io_person[<span class="string">&quot;cin&quot;</span>].<span class="title function_ invoke__">add</span>(p)</span><br><span class="line">    <span class="keyword">elif</span> has_scanf:</span><br><span class="line">        io_person[<span class="string">&quot;scanf&quot;</span>].<span class="title function_ invoke__">add</span>(p)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;人数:&quot;</span>, {k: <span class="built_in">len</span>(v) <span class="keyword">for</span> k, v <span class="keyword">in</span> io_person.<span class="title function_ invoke__">items</span>()})</span><br><span class="line"></span><br><span class="line"><span class="comment"># ---------- 3. 换行方式 ----------</span></span><br><span class="line">nl = collections.<span class="title function_ invoke__">Counter</span>()</span><br><span class="line">nl_players = collections.<span class="title function_ invoke__">defaultdict</span>(<span class="built_in">list</span>)</span><br><span class="line"><span class="keyword">for</span> p, prob, f <span class="keyword">in</span> files:</span><br><span class="line">    code = strip_comments(read(f))</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> code.<span class="title function_ invoke__">strip</span>():</span><br><span class="line">        <span class="keyword">continue</span></span><br><span class="line">    has_endl = re.<span class="title function_ invoke__">search</span>(<span class="string">r&quot;\bendl\b&quot;</span>, code) <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span></span><br><span class="line">    has_n = re.<span class="title function_ invoke__">search</span>(<span class="string">r&quot;&#x27;\\n&#x27;|\&quot;\\n\&quot;&quot;</span>, code) <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span></span><br><span class="line">    <span class="keyword">if</span> has_endl <span class="keyword">and</span> has_n:</span><br><span class="line">        t = <span class="string">&quot;两者都用&quot;</span></span><br><span class="line">    <span class="keyword">elif</span> has_endl:</span><br><span class="line">        t = <span class="string">&quot;endl&quot;</span></span><br><span class="line">    <span class="keyword">elif</span> has_n:</span><br><span class="line">        t = <span class="string">&quot;\\n&quot;</span></span><br><span class="line">    <span class="keyword">else</span>:</span><br><span class="line">        t = <span class="string">&quot;都不用&quot;</span></span><br><span class="line">    nl[t] += <span class="number">1</span></span><br><span class="line">    nl_players[t].<span class="title function_ invoke__">append</span>(p + <span class="string">&quot;/&quot;</span> + prob)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;\n== 换行方式 ==&quot;</span>)</span><br><span class="line"><span class="keyword">for</span> t <span class="keyword">in</span> (<span class="string">&quot;endl&quot;</span>, <span class="string">&quot;\\n&quot;</span>, <span class="string">&quot;两者都用&quot;</span>, <span class="string">&quot;都不用&quot;</span>):</span><br><span class="line">    <span class="built_in">print</span>(t, nl[t])</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;\\n files:&quot;</span>, nl_players[<span class="string">&quot;\\n&quot;</span>])</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;sum:&quot;</span>, <span class="built_in">sum</span>(nl.<span class="title function_ invoke__">values</span>()))</span><br><span class="line">nl_person = collections.<span class="title function_ invoke__">defaultdict</span>(<span class="built_in">set</span>)</span><br><span class="line"><span class="keyword">for</span> p, prob, f <span class="keyword">in</span> files:</span><br><span class="line">    code = strip_comments(read(f))</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> code.<span class="title function_ invoke__">strip</span>():</span><br><span class="line">        <span class="keyword">continue</span></span><br><span class="line">    has_endl = re.<span class="title function_ invoke__">search</span>(<span class="string">r&quot;\bendl\b&quot;</span>, code) <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span></span><br><span class="line">    has_n = re.<span class="title function_ invoke__">search</span>(<span class="string">r&quot;&#x27;\\n&#x27;|\&quot;\\n\&quot;&quot;</span>, code) <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span></span><br><span class="line">    <span class="keyword">if</span> has_endl <span class="keyword">and</span> has_n:</span><br><span class="line">        nl_person[<span class="string">&quot;两者都用&quot;</span>].<span class="title function_ invoke__">add</span>(p)</span><br><span class="line">    <span class="keyword">elif</span> has_endl:</span><br><span class="line">        nl_person[<span class="string">&quot;endl&quot;</span>].<span class="title function_ invoke__">add</span>(p)</span><br><span class="line">    <span class="keyword">elif</span> has_n:</span><br><span class="line">        nl_person[<span class="string">&quot;\\n&quot;</span>].<span class="title function_ invoke__">add</span>(p)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;人数:&quot;</span>, {k: <span class="built_in">len</span>(v) <span class="keyword">for</span> k, v <span class="keyword">in</span> nl_person.<span class="title function_ invoke__">items</span>()})</span><br><span class="line"></span><br><span class="line"><span class="comment"># ---------- 4. define int long long ----------</span></span><br><span class="line">di = collections.<span class="title function_ invoke__">Counter</span>()</span><br><span class="line"><span class="keyword">for</span> p, prob, f <span class="keyword">in</span> files:</span><br><span class="line">    code = read(f)</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> code.<span class="title function_ invoke__">strip</span>():</span><br><span class="line">        <span class="keyword">continue</span></span><br><span class="line">    has_def = re.<span class="title function_ invoke__">search</span>(<span class="string">r&quot;#define\s+int\s+long\s+long&quot;</span>, code) <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span></span><br><span class="line">    has_signed = re.<span class="title function_ invoke__">search</span>(<span class="string">r&quot;\bsigned\s+main\s*\(&quot;</span>, code) <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span></span><br><span class="line">    has_intmain = re.<span class="title function_ invoke__">search</span>(<span class="string">r&quot;(?&lt;!signed\s)\bint\s+main\s*\(&quot;</span>, code) <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span></span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> has_def:</span><br><span class="line">        t = <span class="string">&quot;未使用&quot;</span></span><br><span class="line">    <span class="keyword">elif</span> has_signed:</span><br><span class="line">        t = <span class="string">&quot;正确&quot;</span></span><br><span class="line">    <span class="keyword">elif</span> has_intmain:</span><br><span class="line">        t = <span class="string">&quot;int main&quot;</span></span><br><span class="line">    <span class="keyword">else</span>:</span><br><span class="line">        t = <span class="string">&quot;其他main&quot;</span></span><br><span class="line">    di[t] += <span class="number">1</span></span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;\n== define int long long ==&quot;</span>, <span class="built_in">dict</span>(di), <span class="string">&quot;sum&quot;</span>, <span class="built_in">sum</span>(di.<span class="title function_ invoke__">values</span>()))</span><br><span class="line"></span><br><span class="line"><span class="comment"># ---------- 5. fstream 及 freopen 状态 ----------</span></span><br><span class="line">fstr = collections.<span class="title function_ invoke__">defaultdict</span>(<span class="built_in">list</span>)</span><br><span class="line"><span class="keyword">for</span> p, prob, f <span class="keyword">in</span> files:</span><br><span class="line">    code = read(f)</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> code.<span class="title function_ invoke__">strip</span>():</span><br><span class="line">        <span class="keyword">continue</span></span><br><span class="line">    <span class="keyword">if</span> re.<span class="title function_ invoke__">search</span>(<span class="string">r&quot;\bfstream\b&quot;</span>, code) <span class="keyword">or</span> re.<span class="title function_ invoke__">search</span>(<span class="string">r&quot;\bifstream\b&quot;</span>, code) <span class="keyword">or</span> re.<span class="title function_ invoke__">search</span>(<span class="string">r&quot;\bofstream\b&quot;</span>, code):</span><br><span class="line">        fstr[<span class="string">&quot;fstream出现&quot;</span>].<span class="title function_ invoke__">append</span>(p + <span class="string">&quot;/&quot;</span> + prob)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;\n== fstream 出现的文件 ==&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(fstr[<span class="string">&quot;fstream出现&quot;</span>])</span><br><span class="line"></span><br></pre></td></tr></table></figure></div>

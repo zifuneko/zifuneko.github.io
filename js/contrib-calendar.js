@@ -5,6 +5,36 @@
   var MONTH_LABELS = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
   var GAP = 3; // 与 CSS 的 --cc-gap 保持一致
 
+  // 贡献权重：代码文件 1 分、源码提交 2 分、文章 3 分
+  var WEIGHT = { code: 1, commit: 2, post: 3 };
+
+  // 扩展名 → 语言名（代码清单里显示得更直观）
+  var LANG_LABEL = {
+    cpp: 'C++', cc: 'C++', cxx: 'C++', hpp: 'C++ 头文件', c: 'C', h: 'C 头文件',
+    py: 'Python', mbt: 'MoonBit', mbti: 'MoonBit', java: 'Java', kt: 'Kotlin',
+    cs: 'C#', go: 'Go', rs: 'Rust', rb: 'Ruby', php: 'PHP', swift: 'Swift',
+    zig: 'Zig', lua: 'Lua', js: 'JavaScript', mjs: 'JavaScript', ts: 'TypeScript',
+    tsx: 'TypeScript', vue: 'Vue', html: 'HTML', css: 'CSS', scss: 'SCSS',
+    json: 'JSON', md: 'Markdown', ipynb: 'Jupyter', g4: 'ANTLR', sql: 'SQL',
+    tex: 'LaTeX', s: '汇编', asm: '汇编', sh: 'Shell', bat: '批处理', ps1: 'PowerShell',
+    yml: 'YAML', yaml: 'YAML', toml: 'TOML'
+  };
+
+  // 扩展名 → 颜色族（清单里的语言标签用不同淡色区分）
+  var LANG_GROUP = {
+    cpp: 'cpp', cc: 'cpp', cxx: 'cpp', hpp: 'cpp', c: 'c', h: 'c',
+    py: 'py', sh: 'py', bat: 'py', ps1: 'py',
+    mbt: 'mbt', mbti: 'mbt',
+    js: 'web', mjs: 'web', ts: 'web', tsx: 'web', vue: 'web',
+    html: 'web', css: 'web', scss: 'web', json: 'web',
+    md: 'text', ipynb: 'text', tex: 'text', sql: 'data',
+    yml: 'data', yaml: 'data', toml: 'data'
+  };
+
+  function langGroup(ext) {
+    return LANG_GROUP[ext] || 'other';
+  }
+
   function parseKey(key) {
     var parts = String(key).split('-');
     return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
@@ -16,11 +46,20 @@
     return date.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (d < 10 ? '0' + d : d);
   }
 
-  function levelOf(count) {
-    if (!count) return 0;
-    if (count <= 2) return 1;
-    if (count <= 5) return 2;
-    if (count <= 11) return 3;
+  // 一天里三块内容的加权贡献值
+  function scoreOf(info, codeList) {
+    var posts = info && info.posts ? info.posts.length : 0;
+    var commits = info && info.commits ? info.commits.length : 0;
+    var codes = codeList ? codeList.length : 0;
+    return posts * WEIGHT.post + commits * WEIGHT.commit + codes * WEIGHT.code;
+  }
+
+  // 按加权分值分档：≤4 / ≤8 / ≤12 / >12
+  function levelOf(score) {
+    if (!score) return 0;
+    if (score <= 4) return 1;
+    if (score <= 8) return 2;
+    if (score <= 12) return 3;
     return 4;
   }
 
@@ -127,11 +166,11 @@
         } else {
           var info = days[key];
           var codeList = codeDays[key];
-          var count = (info ? info.count : 0) + (codeList ? codeList.length : 0);
-          cell.className += ' lv' + levelOf(count);
+          var score = scoreOf(info, codeList);
+          cell.className += ' lv' + levelOf(score);
           cell.setAttribute('data-date', key);
-          cell.setAttribute('data-count', String(count));
-          if (count) cell.setAttribute('aria-label', key + '，' + count + ' 条记录');
+          cell.setAttribute('data-count', String(score));
+          if (score) cell.setAttribute('aria-label', key + '，贡献值 ' + score);
         }
 
         if (key === todayKey) cell.className += ' is-today';
@@ -165,9 +204,14 @@
 
     var totals = yearData.totals || { activeDays: 0, posts: 0, commits: 0 };
     var yearCodeFiles = 0;
+    var yearScore = 0;
     var yearPrefix = String(yearData.year);
     Object.keys(codeDays).forEach(function (k) {
       if (k.slice(0, 4) === yearPrefix) yearCodeFiles += codeDays[k].length;
+    });
+    Object.keys(days).concat(Object.keys(codeDays)).forEach(function (k) {
+      if (yearPrefix !== k.slice(0, 4)) return;
+      yearScore += scoreOf(days[k], codeDays[k]);
     });
 
     summaryEl.innerHTML = '';
@@ -186,7 +230,10 @@
     var c = document.createElement('strong');
     c.textContent = String(totals.commits);
     summaryEl.appendChild(c);
-    summaryEl.appendChild(document.createTextNode(' 次'));
+    summaryEl.appendChild(document.createTextNode(' 次 · 贡献值 '));
+    var s = document.createElement('strong');
+    s.textContent = yearScore.toLocaleString('en-US');
+    summaryEl.appendChild(s);
   }
 
   // 只写代码、没发文章也没提交的日子也算「有记录」
@@ -237,10 +284,10 @@
     title.textContent = key + ' · ' + WEEKDAY_LABELS[date.getDay()];
     head.appendChild(title);
 
-    var total = (info ? info.count : 0) + codeList.length;
+    var score = scoreOf(info, codeList);
     var meta = document.createElement('span');
     meta.className = 'cc-detail-meta';
-    meta.textContent = total ? total + ' 条记录' : '这天还是空白';
+    meta.textContent = score ? '贡献值 ' + score : '这天还是空白';
     head.appendChild(meta);
     detailEl.appendChild(head);
 
@@ -257,7 +304,7 @@
       sec.className = 'cc-section';
       var h = document.createElement('span');
       h.className = 'cc-section-title';
-      h.textContent = '文章';
+      h.textContent = '文章 ' + info.posts.length + ' 篇 · ' + (info.posts.length * WEIGHT.post) + ' 分';
       sec.appendChild(h);
 
       var ul = document.createElement('ul');
@@ -286,7 +333,7 @@
       codeTitle.className = 'cc-section-title';
       var codeLines = 0;
       codeList.forEach(function (item) { codeLines += (item.lines || 0); });
-      codeTitle.textContent = '代码 ' + codeList.length + ' 个文件 · ' + codeLines + ' 行';
+      codeTitle.textContent = '代码 ' + codeList.length + ' 个文件 · ' + codeLines + ' 行 · ' + (codeList.length * WEIGHT.code) + ' 分';
       codeSec.appendChild(codeTitle);
 
       var codeUl = document.createElement('ul');
@@ -294,9 +341,9 @@
       codeList.forEach(function (item) {
         var li = document.createElement('li');
         var a = document.createElement('a');
-        a.className = 'cc-code-card';
+        a.className = 'cc-code-row';
         a.href = item.url;
-        a.title = item.name;
+        a.title = item.name + (item.lines ? '（' + item.lines + ' 行）' : '');
 
         var nameEl = document.createElement('span');
         nameEl.className = 'cc-code-name';
@@ -307,8 +354,8 @@
         metaEl.className = 'cc-code-meta';
 
         var badge = document.createElement('span');
-        badge.className = 'cc-code-lang';
-        badge.textContent = item.lang;
+        badge.className = 'cc-code-lang cc-lang-' + (item.group || langGroup(item.lang));
+        badge.textContent = item.label || LANG_LABEL[item.lang] || item.lang;
         metaEl.appendChild(badge);
 
         var facts = [];
@@ -332,7 +379,7 @@
       cSec.className = 'cc-section';
       var ch = document.createElement('span');
       ch.className = 'cc-section-title';
-      ch.textContent = '源码提交';
+      ch.textContent = '源码提交 ' + info.commits.length + ' 次 · ' + (info.commits.length * WEIGHT.commit) + ' 分';
       cSec.appendChild(ch);
 
       var cl = document.createElement('ul');
@@ -385,7 +432,7 @@
     var count = Number(cell.getAttribute('data-count') || 0);
     var date = cell.getAttribute('data-date');
     var parsed = parseKey(date);
-    tip.textContent = date + ' ' + WEEKDAY_LABELS[parsed.getDay()] + ' · ' + (count ? count + ' 条' : '无记录');
+    tip.textContent = date + ' ' + WEEKDAY_LABELS[parsed.getDay()] + ' · ' + (count ? '贡献值 ' + count : '无记录');
     var rect = cell.getBoundingClientRect();
     tip.style.left = rect.left + rect.width / 2 + 'px';
     tip.style.top = rect.top - 8 + 'px';

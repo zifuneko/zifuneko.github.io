@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>b.md · 2026-02-02</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="/fonts/droid-sans-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/harmonyos-sans-sc-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/sf-pro-display-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* 与主站同一套字体：英文 SF Pro、中文苹方（都是自托管），Inter 作西文备用，代码 JetBrains Mono */
+  @font-face {
+    font-family: "SF Pro Display";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/sf-pro-display-regular.woff2") format("woff2");
+    unicode-range: U+0000-024F, U+02B0-02FF, U+0300-036F, U+2000-206F, U+20A0-20BF,
+      U+2100-214F, U+2190-21FF, U+2200-22FF, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "SF Pro Display";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("/fonts/sf-pro-display-medium.woff2") format("woff2");
+    unicode-range: U+0000-024F, U+02B0-02FF, U+0300-036F, U+2000-206F, U+20A0-20BF,
+      U+2100-214F, U+2190-21FF, U+2200-22FF, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "SF Pro Display";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("/fonts/sf-pro-display-semibold.woff2") format("woff2");
+    unicode-range: U+0000-024F, U+02B0-02FF, U+0300-036F, U+2000-206F, U+20A0-20BF,
+      U+2100-214F, U+2190-21FF, U+2200-22FF, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "SF Pro Display";
+    font-style: normal;
+    font-weight: 700 900;
+    font-display: swap;
+    src: url("/fonts/sf-pro-display-bold.woff2") format("woff2");
+    unicode-range: U+0000-024F, U+02B0-02FF, U+0300-036F, U+2000-206F, U+20A0-20BF,
+      U+2100-214F, U+2190-21FF, U+2200-22FF, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "HarmonyOS Sans SC";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/harmonyos-sans-sc-regular.woff2") format("woff2");
+    unicode-range: U+2E80-2EFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF,
+      U+FE30-FE4F, U+FF00-FFEF;
+  }
+  @font-face {
+    font-family: "HarmonyOS Sans SC";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("/fonts/harmonyos-sans-sc-medium.woff2") format("woff2");
+    unicode-range: U+2E80-2EFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF,
+      U+FE30-FE4F, U+FF00-FFEF;
+  }
+  @font-face {
+    font-family: "HarmonyOS Sans SC";
+    font-style: normal;
+    font-weight: 600 900;
+    font-display: swap;
+    src: url("/fonts/harmonyos-sans-sc-bold.woff2") format("woff2");
+    unicode-range: U+2E80-2EFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF,
+      U+FE30-FE4F, U+FF00-FFEF;
+  }
+  @font-face {
+    font-family: "PingFang SC";
+    font-style: normal;
+    font-weight: 400 500;
+    font-display: swap;
+    src: url("/fonts/pingfang-sc-regular.woff2") format("woff2");
+    unicode-range: U+2E80-2EFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF,
+      U+FE30-FE4F, U+FF00-FFEF;
+  }
+  @font-face {
+    font-family: "PingFang SC";
+    font-style: normal;
+    font-weight: 600 900;
+    font-display: swap;
+    src: url("/fonts/pingfang-sc-bold.woff2") format("woff2");
+    unicode-range: U+2E80-2EFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF,
+      U+FE30-FE4F, U+FF00-FFEF;
+  }
+  @font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+      U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+      U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/fonts/inter-latin-ext-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+      U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+      U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+          @font-face {
+    font-family: "Droid Sans Mono";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/droid-sans-mono-latin.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Noto Sans SC";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/noto-sans-sc-code-regular.woff2?v=2") format("woff2");
+  unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
+  }
+  
+  @font-face {
+    font-family: "JetBrains Mono";
+    font-style: normal;
+    font-weight: 100 800;
+    font-display: swap;
+    src: url("/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+      U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+      U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "JetBrains Mono";
+    font-style: normal;
+    font-weight: 100 800;
+    font-display: swap;
+    src: url("/fonts/jetbrains-mono-latin-ext-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+      U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+      U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: linear-gradient(160deg, #f7fbff 0%, #fdf6f9 100%);
+    color: #37474f;
+    font-family: 'SF Pro Display', 'Inter', 'HarmonyOS Sans SC', 'PingFang SC', 'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+    min-height: 100vh;
+    padding: 28px 16px 56px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .bar {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+  }
+  .file { font-size: 1.05rem; font-weight: 800; color: #2c3e50; letter-spacing: .01em; }
+  .meta { font-size: .82rem; color: #93a5b8; margin-left: 10px; font-weight: 500; }
+  .lang-tag {
+    display: inline-block; padding: 2px 9px 3px; border-radius: 999px;
+    font-size: .74rem; font-weight: 700; letter-spacing: .02em;
+    line-height: 1.35; vertical-align: 1px;
+    background: #eaeff5; color: #6f8296;
+  }
+  .lt-cpp { background: #e2eefc; color: #3d6ea9; }
+  .lt-c { background: #e7ebf9; color: #4d5f9e; }
+  .lt-py { background: #dcf3ee; color: #2f8377; }
+  .lt-mbt { background: #f9e6f1; color: #9c5380; }
+  .lt-web { background: #fcecd7; color: #a3701f; }
+  .lt-text { background: #eae6f7; color: #615798; }
+  .lt-data { background: #e5f0f3; color: #3f707f; }
+  .back {
+    font-size: .82rem; color: #5d80a4; text-decoration: none;
+    border: 1px solid #e3eefa; background: #f7fafd; padding: 7px 13px; border-radius: 10px;
+    transition: all .18s ease;
+  }
+  .back:hover { background: #fff; border-color: #cfe2f5; color: #2c3e50; }
+  .code-card {
+    background: #fff; border: 1px solid #e8f1fa; border-radius: 14px;
+    box-shadow: 0 18px 40px -22px rgba(44, 62, 80, .28);
+    overflow: hidden;
+  }
+  figure.highlight { margin: 0; background: #fbfdff; display: block; }
+  figure.highlight table { width: 100%; border-collapse: collapse; display: block; }
+  figure.highlight tbody, figure.highlight tr, figure.highlight td { display: block; width: auto; }
+  figure.highlight td { border: none; padding: 0; background: none; }
+  /* 行号列改为 CSS 计数器：超长行才能自然折行并对齐 */
+  figure.highlight td.gutter { display: none; }
+  figure.highlight pre {
+    margin: 0; padding: 14px 20px 18px 62px; font-family: 'Droid Sans Mono', 'JetBrains Mono', 'Cascadia Code', Consolas, 'Noto Sans SC', 'Source Han Sans SC', monospace;
+    font-size: 13px; line-height: 1.65; background: none; border: none; color: #3d4f63;
+  }
+  figure.highlight td.code pre { counter-reset: line; }
+  figure.highlight .line {
+    display: block; position: relative;
+    counter-increment: line;
+    white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;
+  }
+  figure.highlight .line::before {
+    content: counter(line);
+    position: absolute; left: -46px; top: 0; width: 36px;
+    text-align: right; color: #b6c6d6;
+    user-select: none; pointer-events: none;
+  }
+  figure.highlight br { display: none; }
+  /* 语法着色（与站点浅色主题一致的低饱和配色） */
+  .highlight .comment, .highlight .quote { color: #9aabbd; font-style: italic; }
+  .highlight .keyword, .highlight .selector-tag, .highlight .literal, .highlight .doctag { color: #b06a9a; }
+  .highlight .string, .highlight .meta .string, .highlight .regexp, .highlight .addition { color: #4f8a6d; }
+  .highlight .number, .highlight .symbol, .highlight .bullet, .highlight .link { color: #c07b4a; }
+  .highlight .title, .highlight .section, .highlight .name, .highlight .selector-id { color: #3f6fa8; }
+  .highlight .function .title, .highlight .title.function_ { color: #3f6fa8; }
+  .highlight .type, .highlight .class .title, .highlight .built_in { color: #4a7fb5; }
+  .highlight .attr, .highlight .attribute, .highlight .variable, .highlight .template-variable { color: #7a6fae; }
+  .highlight .meta, .highlight .preprocessor { color: #8a94a6; }
+  .highlight .deletion { color: #c06565; }
+  .highlight .params { color: #4d5f73; }
+  .highlight .emphasis { font-style: italic; }
+  .highlight .strong { font-weight: 700; }
+  .foot { margin-top: 14px; font-size: .78rem; color: #a6b6c6; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="bar">
+<div><span class="file">b.md</span><span class="meta">2026-02-02 · <span class="lang-tag lt-text">Markdown</span> · 46 行 · 3.5 KB</span></div>
+<a class="back" href="/calendar/#2026-02-02">← 回到日历</a>
+</div>
+<div class="code-card"><figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br></pre></td><td class="code"><pre><span class="line">D. Miss Punyverse</span><br><span class="line">time limit per test4 seconds</span><br><span class="line">memory limit per test512 megabytes</span><br><span class="line">inputstandard input</span><br><span class="line">outputstandard output</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line">The Oak has $n$ nesting places, numbered with integers from $1$ to $n$. Nesting place $i$ is home to $b<span class="emphasis">_i$ bees and $w_</span>i$ wasps.</span><br><span class="line"></span><br><span class="line">Some nesting places are connected by branches. We call two nesting places adjacent if there exists a branch between them. A simple path from nesting place $x$ to $y$ is given by a sequence $s<span class="emphasis">_0, \ldots, s_</span>p$ of distinct nesting places, where $p$ is a non-negative integer, $s<span class="emphasis">_0 = x$, $s_</span>p = y$, and $s<span class="emphasis">_{i-1}$ and $s_</span>{i}$ are adjacent for each $i = 1, \ldots, p$. The branches of The Oak are set up in such a way that for any two pairs of nesting places $x$ and $y$, there exists a unique simple path from $x$ to $y$. Because of this, biologists and computer scientists agree that The Oak is in fact, a tree.</span><br><span class="line"></span><br><span class="line">A village is a nonempty set $V$ of nesting places such that for any two $x$ and $y$ in $V$, there exists a simple path from $x$ to $y$ whose intermediate nesting places all lie in $V$.</span><br><span class="line"></span><br><span class="line">A set of villages $\cal P$ is called a partition if each of the $n$ nesting places is contained in exactly one of the villages in $\cal P$. In other words, no two villages in $\cal P$ share any common nesting place, and altogether, they contain all $n$ nesting places.</span><br><span class="line"></span><br><span class="line">The Oak holds its annual Miss Punyverse beauty pageant. The two contestants this year are Ugly Wasp and Pretty Bee. The winner of the beauty pageant is determined by voting, which we will now explain. Suppose $\mathcal{P}$ is a partition of the nesting places into $m$ villages $V<span class="emphasis">_1, \ldots, V_</span>m$. There is a local election in each village. Each of the insects in this village vote for their favorite contestant. If there are <span class="strong">**strictly**</span> more votes for Ugly Wasp than Pretty Bee, then Ugly Wasp is said to win in that village. Otherwise, Pretty Bee wins. Whoever wins in the most number of villages wins.</span><br><span class="line"></span><br><span class="line">As it always goes with these pageants, bees always vote for the bee (which is Pretty Bee this year) and wasps always vote for the wasp (which is Ugly Wasp this year). Unlike their general elections, no one abstains from voting for Miss Punyverse as everyone takes it very seriously.</span><br><span class="line"></span><br><span class="line">Mayor Waspacito, and his assistant Alexwasp, wants Ugly Wasp to win. He has the power to choose how to partition The Oak into exactly $m$ villages. If he chooses the partition optimally, determine the maximum number of villages in which Ugly Wasp wins.</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="strong">**Input**</span></span><br><span class="line"></span><br><span class="line">The first line of input contains a single integer $t$ ($1 \le t \le 100$) denoting the number of test cases. The next lines contain descriptions of the test cases.</span><br><span class="line"></span><br><span class="line">The first line of each test case contains two space-separated integers $n$ and $m$ ($1 \le m \le n \le 3000$). The second line contains $n$ space-separated integers $b<span class="emphasis">_1, b_</span>2, \ldots, b<span class="emphasis">_n$ ($0 \le b_</span>i \le 10^9$). The third line contains $n$ space-separated integers $w<span class="emphasis">_1, w_</span>2, \ldots, w<span class="emphasis">_n$ ($0 \le w_</span>i \le 10^9$). The next $n - 1$ lines describe the pairs of adjacent nesting places. In particular, the $i$\-th of them contains two space-separated integers $x<span class="emphasis">_i$ and $y_</span>i$ ($1 \le x<span class="emphasis">_i, y_</span>i \le n$, $x<span class="emphasis">_i \neq y_</span>i$) denoting the numbers of two adjacent nesting places. It is guaranteed that these pairs form a tree.</span><br><span class="line"></span><br><span class="line">It is guaranteed that the sum of $n$ in a single file is at most $10^5$.</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="strong">**Output**</span></span><br><span class="line"></span><br><span class="line">For each test case, output a single line containing a single integer denoting the maximum number of villages in which Ugly Wasp wins, among all partitions of The Oak into $m$ villages.</span><br></pre></td></tr></table></figure></div>
+<p class="foot">zifuneko's Blog · 源码存档</p>
+</div>
+</body>
+</html>

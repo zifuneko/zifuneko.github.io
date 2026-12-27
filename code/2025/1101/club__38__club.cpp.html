@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>club__38__club.cpp · 2025-11-01</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="/fonts/droid-sans-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/harmonyos-sans-sc-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/sf-pro-display-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* 与主站同一套字体：英文 SF Pro、中文苹方（都是自托管），Inter 作西文备用，代码 JetBrains Mono */
+  @font-face {
+    font-family: "SF Pro Display";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/sf-pro-display-regular.woff2") format("woff2");
+    unicode-range: U+0000-024F, U+02B0-02FF, U+0300-036F, U+2000-206F, U+20A0-20BF,
+      U+2100-214F, U+2190-21FF, U+2200-22FF, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "SF Pro Display";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("/fonts/sf-pro-display-medium.woff2") format("woff2");
+    unicode-range: U+0000-024F, U+02B0-02FF, U+0300-036F, U+2000-206F, U+20A0-20BF,
+      U+2100-214F, U+2190-21FF, U+2200-22FF, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "SF Pro Display";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("/fonts/sf-pro-display-semibold.woff2") format("woff2");
+    unicode-range: U+0000-024F, U+02B0-02FF, U+0300-036F, U+2000-206F, U+20A0-20BF,
+      U+2100-214F, U+2190-21FF, U+2200-22FF, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "SF Pro Display";
+    font-style: normal;
+    font-weight: 700 900;
+    font-display: swap;
+    src: url("/fonts/sf-pro-display-bold.woff2") format("woff2");
+    unicode-range: U+0000-024F, U+02B0-02FF, U+0300-036F, U+2000-206F, U+20A0-20BF,
+      U+2100-214F, U+2190-21FF, U+2200-22FF, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "HarmonyOS Sans SC";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/harmonyos-sans-sc-regular.woff2") format("woff2");
+    unicode-range: U+2E80-2EFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF,
+      U+FE30-FE4F, U+FF00-FFEF;
+  }
+  @font-face {
+    font-family: "HarmonyOS Sans SC";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("/fonts/harmonyos-sans-sc-medium.woff2") format("woff2");
+    unicode-range: U+2E80-2EFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF,
+      U+FE30-FE4F, U+FF00-FFEF;
+  }
+  @font-face {
+    font-family: "HarmonyOS Sans SC";
+    font-style: normal;
+    font-weight: 600 900;
+    font-display: swap;
+    src: url("/fonts/harmonyos-sans-sc-bold.woff2") format("woff2");
+    unicode-range: U+2E80-2EFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF,
+      U+FE30-FE4F, U+FF00-FFEF;
+  }
+  @font-face {
+    font-family: "PingFang SC";
+    font-style: normal;
+    font-weight: 400 500;
+    font-display: swap;
+    src: url("/fonts/pingfang-sc-regular.woff2") format("woff2");
+    unicode-range: U+2E80-2EFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF,
+      U+FE30-FE4F, U+FF00-FFEF;
+  }
+  @font-face {
+    font-family: "PingFang SC";
+    font-style: normal;
+    font-weight: 600 900;
+    font-display: swap;
+    src: url("/fonts/pingfang-sc-bold.woff2") format("woff2");
+    unicode-range: U+2E80-2EFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF,
+      U+FE30-FE4F, U+FF00-FFEF;
+  }
+  @font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+      U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+      U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/fonts/inter-latin-ext-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+      U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+      U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+          @font-face {
+    font-family: "Droid Sans Mono";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/droid-sans-mono-latin.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Noto Sans SC";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/noto-sans-sc-code-regular.woff2?v=2") format("woff2");
+  unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
+  }
+  
+  @font-face {
+    font-family: "JetBrains Mono";
+    font-style: normal;
+    font-weight: 100 800;
+    font-display: swap;
+    src: url("/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+      U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+      U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "JetBrains Mono";
+    font-style: normal;
+    font-weight: 100 800;
+    font-display: swap;
+    src: url("/fonts/jetbrains-mono-latin-ext-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+      U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+      U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: linear-gradient(160deg, #f7fbff 0%, #fdf6f9 100%);
+    color: #37474f;
+    font-family: 'SF Pro Display', 'Inter', 'HarmonyOS Sans SC', 'PingFang SC', 'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+    min-height: 100vh;
+    padding: 28px 16px 56px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .bar {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+  }
+  .file { font-size: 1.05rem; font-weight: 800; color: #2c3e50; letter-spacing: .01em; }
+  .meta { font-size: .82rem; color: #93a5b8; margin-left: 10px; font-weight: 500; }
+  .lang-tag {
+    display: inline-block; padding: 2px 9px 3px; border-radius: 999px;
+    font-size: .74rem; font-weight: 700; letter-spacing: .02em;
+    line-height: 1.35; vertical-align: 1px;
+    background: #eaeff5; color: #6f8296;
+  }
+  .lt-cpp { background: #e2eefc; color: #3d6ea9; }
+  .lt-c { background: #e7ebf9; color: #4d5f9e; }
+  .lt-py { background: #dcf3ee; color: #2f8377; }
+  .lt-mbt { background: #f9e6f1; color: #9c5380; }
+  .lt-web { background: #fcecd7; color: #a3701f; }
+  .lt-text { background: #eae6f7; color: #615798; }
+  .lt-data { background: #e5f0f3; color: #3f707f; }
+  .back {
+    font-size: .82rem; color: #5d80a4; text-decoration: none;
+    border: 1px solid #e3eefa; background: #f7fafd; padding: 7px 13px; border-radius: 10px;
+    transition: all .18s ease;
+  }
+  .back:hover { background: #fff; border-color: #cfe2f5; color: #2c3e50; }
+  .code-card {
+    background: #fff; border: 1px solid #e8f1fa; border-radius: 14px;
+    box-shadow: 0 18px 40px -22px rgba(44, 62, 80, .28);
+    overflow: hidden;
+  }
+  figure.highlight { margin: 0; background: #fbfdff; display: block; }
+  figure.highlight table { width: 100%; border-collapse: collapse; display: block; }
+  figure.highlight tbody, figure.highlight tr, figure.highlight td { display: block; width: auto; }
+  figure.highlight td { border: none; padding: 0; background: none; }
+  /* 行号列改为 CSS 计数器：超长行才能自然折行并对齐 */
+  figure.highlight td.gutter { display: none; }
+  figure.highlight pre {
+    margin: 0; padding: 14px 20px 18px 62px; font-family: 'Droid Sans Mono', 'JetBrains Mono', 'Cascadia Code', Consolas, 'Noto Sans SC', 'Source Han Sans SC', monospace;
+    font-size: 13px; line-height: 1.65; background: none; border: none; color: #3d4f63;
+  }
+  figure.highlight td.code pre { counter-reset: line; }
+  figure.highlight .line {
+    display: block; position: relative;
+    counter-increment: line;
+    white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;
+  }
+  figure.highlight .line::before {
+    content: counter(line);
+    position: absolute; left: -46px; top: 0; width: 36px;
+    text-align: right; color: #b6c6d6;
+    user-select: none; pointer-events: none;
+  }
+  figure.highlight br { display: none; }
+  /* 语法着色（与站点浅色主题一致的低饱和配色） */
+  .highlight .comment, .highlight .quote { color: #9aabbd; font-style: italic; }
+  .highlight .keyword, .highlight .selector-tag, .highlight .literal, .highlight .doctag { color: #b06a9a; }
+  .highlight .string, .highlight .meta .string, .highlight .regexp, .highlight .addition { color: #4f8a6d; }
+  .highlight .number, .highlight .symbol, .highlight .bullet, .highlight .link { color: #c07b4a; }
+  .highlight .title, .highlight .section, .highlight .name, .highlight .selector-id { color: #3f6fa8; }
+  .highlight .function .title, .highlight .title.function_ { color: #3f6fa8; }
+  .highlight .type, .highlight .class .title, .highlight .built_in { color: #4a7fb5; }
+  .highlight .attr, .highlight .attribute, .highlight .variable, .highlight .template-variable { color: #7a6fae; }
+  .highlight .meta, .highlight .preprocessor { color: #8a94a6; }
+  .highlight .deletion { color: #c06565; }
+  .highlight .params { color: #4d5f73; }
+  .highlight .emphasis { font-style: italic; }
+  .highlight .strong { font-weight: 700; }
+  .foot { margin-top: 14px; font-size: .78rem; color: #a6b6c6; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="bar">
+<div><span class="file">club__38__club.cpp</span><span class="meta">2025-11-01 · <span class="lang-tag lt-cpp">C++</span> · 242 行 · 7.0 KB</span></div>
+<a class="back" href="/calendar/#2025-11-01">← 回到日历</a>
+</div>
+<div class="code-card"><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br><span class="line">173</span><br><span class="line">174</span><br><span class="line">175</span><br><span class="line">176</span><br><span class="line">177</span><br><span class="line">178</span><br><span class="line">179</span><br><span class="line">180</span><br><span class="line">181</span><br><span class="line">182</span><br><span class="line">183</span><br><span class="line">184</span><br><span class="line">185</span><br><span class="line">186</span><br><span class="line">187</span><br><span class="line">188</span><br><span class="line">189</span><br><span class="line">190</span><br><span class="line">191</span><br><span class="line">192</span><br><span class="line">193</span><br><span class="line">194</span><br><span class="line">195</span><br><span class="line">196</span><br><span class="line">197</span><br><span class="line">198</span><br><span class="line">199</span><br><span class="line">200</span><br><span class="line">201</span><br><span class="line">202</span><br><span class="line">203</span><br><span class="line">204</span><br><span class="line">205</span><br><span class="line">206</span><br><span class="line">207</span><br><span class="line">208</span><br><span class="line">209</span><br><span class="line">210</span><br><span class="line">211</span><br><span class="line">212</span><br><span class="line">213</span><br><span class="line">214</span><br><span class="line">215</span><br><span class="line">216</span><br><span class="line">217</span><br><span class="line">218</span><br><span class="line">219</span><br><span class="line">220</span><br><span class="line">221</span><br><span class="line">222</span><br><span class="line">223</span><br><span class="line">224</span><br><span class="line">225</span><br><span class="line">226</span><br><span class="line">227</span><br><span class="line">228</span><br><span class="line">229</span><br><span class="line">230</span><br><span class="line">231</span><br><span class="line">232</span><br><span class="line">233</span><br><span class="line">234</span><br><span class="line">235</span><br><span class="line">236</span><br><span class="line">237</span><br><span class="line">238</span><br><span class="line">239</span><br><span class="line">240</span><br><span class="line">241</span><br><span class="line">242</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="keyword">struct</span> <span class="title class_">p_</span> {</span><br><span class="line">    <span class="type">int</span> x;</span><br><span class="line">    <span class="type">int</span> y;</span><br><span class="line">    <span class="type">int</span> z;</span><br><span class="line">    <span class="type">int</span> flag;</span><br><span class="line">};</span><br><span class="line">p_ a[<span class="number">100009</span>], b[<span class="number">100009</span>];</span><br><span class="line"><span class="function"><span class="type">bool</span> <span class="title">cmp_x</span> <span class="params">(p_ p, p_ q)</span> </span>{</span><br><span class="line">    <span class="keyword">if</span> (p.x == q.x) {</span><br><span class="line">        <span class="keyword">if</span> (p.y == q.y) {</span><br><span class="line">            <span class="keyword">return</span> p.z &lt; q.z;</span><br><span class="line">        }</span><br><span class="line">        <span class="keyword">return</span> p.y &lt; q.y;</span><br><span class="line">    }</span><br><span class="line">    <span class="keyword">return</span> p.x &gt; q.x;</span><br><span class="line">}</span><br><span class="line"><span class="function"><span class="type">bool</span> <span class="title">cmp_y</span> <span class="params">(p_ p, p_ q)</span> </span>{</span><br><span class="line">    <span class="keyword">if</span> (p.y == q.y) {</span><br><span class="line">        <span class="keyword">if</span> (p.z == q.z) {</span><br><span class="line">            <span class="keyword">return</span> p.x &lt; q.x;</span><br><span class="line">        }</span><br><span class="line">        <span class="keyword">return</span> p.z &lt; q.z;</span><br><span class="line">    }</span><br><span class="line">    <span class="keyword">return</span> p.y &gt; q.y;</span><br><span class="line">}</span><br><span class="line"><span class="function"><span class="type">bool</span> <span class="title">cmp_z</span> <span class="params">(p_ p, p_ q)</span> </span>{</span><br><span class="line">    <span class="keyword">if</span> (p.z == q.z) {</span><br><span class="line">        <span class="keyword">if</span> (p.x == q.x) {</span><br><span class="line">            <span class="keyword">return</span> p.y &lt; q.y;</span><br><span class="line">        }</span><br><span class="line">        <span class="keyword">return</span> p.x &lt; q.x;</span><br><span class="line">    }</span><br><span class="line">    <span class="keyword">return</span> p.z &gt; q.z;</span><br><span class="line">}</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span> </span>{</span><br><span class="line">    <span class="built_in">freopen</span>(<span class="string">&quot;club.in&quot;</span>, <span class="string">&quot;r&quot;</span>, stdin);</span><br><span class="line">    <span class="built_in">freopen</span>(<span class="string">&quot;club.out&quot;</span>, <span class="string">&quot;w&quot;</span>, stdout);</span><br><span class="line">    <span class="type">int</span> t;</span><br><span class="line">    cin &gt;&gt; t;</span><br><span class="line">    <span class="keyword">while</span>(t--) {</span><br><span class="line">        <span class="type">int</span> n, max_ = <span class="number">0</span>;</span><br><span class="line">        cin &gt;&gt; n;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n; i++) {</span><br><span class="line">            cin &gt;&gt; a[i].x &gt;&gt; a[i].y &gt;&gt; a[i].z;</span><br><span class="line">            b[i].x = a[i].x;</span><br><span class="line">            b[i].y = a[i].y;</span><br><span class="line">            b[i].z = a[i].z;</span><br><span class="line">        }</span><br><span class="line">        <span class="type">int</span> sum = <span class="number">0</span>, cnt = <span class="number">1</span>, cnt_ = <span class="number">0</span>, f1 = <span class="number">0</span>, f2 = <span class="number">0</span>, f3 = <span class="number">0</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n; i++) {</span><br><span class="line">            <span class="keyword">if</span> (b[i].x &gt; b[i].y &amp;&amp; b[i].x &gt; b[i].z) {</span><br><span class="line">                b[i].flag = <span class="number">1</span>;</span><br><span class="line">                f1++;</span><br><span class="line">            } <span class="keyword">else</span> <span class="keyword">if</span> (b[i].y &gt; b[i].x &amp;&amp; b[i].y &gt; b[i].z) {</span><br><span class="line">                b[i].flag = <span class="number">2</span>;</span><br><span class="line">                f2++;</span><br><span class="line">            } <span class="keyword">else</span> <span class="keyword">if</span> (b[i].z &gt; b[i].x &amp;&amp; b[i].z &gt; b[i].y) {</span><br><span class="line">                b[i].flag = <span class="number">3</span>;</span><br><span class="line">                f3++;</span><br><span class="line">            }</span><br><span class="line">        }</span><br><span class="line">        <span class="keyword">if</span> (f1 &gt; n/<span class="number">2</span>) {</span><br><span class="line">            <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n; i++) {</span><br><span class="line">                <span class="keyword">if</span> (b[i].flag == <span class="number">2</span> || b[i].flag == <span class="number">3</span>) {</span><br><span class="line">                    sum += <span class="built_in">max</span>(b[i].y, b[i].z);</span><br><span class="line">                    b[i].flag = <span class="number">0</span>;</span><br><span class="line">                    b[i].x = <span class="number">0</span>;</span><br><span class="line">                }</span><br><span class="line">            }</span><br><span class="line">            <span class="built_in">sort</span>(b, b + n, cmp_x);</span><br><span class="line">            <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n; i++) {</span><br><span class="line">                <span class="keyword">if</span> (cnt &lt;= n/<span class="number">2</span>) {</span><br><span class="line">                    sum += b[i].x;</span><br><span class="line">                    b[i].flag = <span class="number">0</span>;</span><br><span class="line">                    cnt++;</span><br><span class="line">                } <span class="keyword">else</span> {</span><br><span class="line">                    <span class="keyword">break</span>;</span><br><span class="line">                }</span><br><span class="line">            }</span><br><span class="line">            <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n; i++) {</span><br><span class="line">                <span class="keyword">if</span> (b[i].flag == <span class="number">1</span>) {</span><br><span class="line">                    sum += <span class="built_in">max</span>(b[i].y, b[i].z);</span><br><span class="line">                }</span><br><span class="line">            }</span><br><span class="line">            max_ = <span class="built_in">max</span>(max_, sum);</span><br><span class="line">        } <span class="keyword">else</span> <span class="keyword">if</span> (f2 &gt; n/<span class="number">2</span>) {</span><br><span class="line">            <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n; i++) {</span><br><span class="line">                <span class="keyword">if</span> (b[i].flag == <span class="number">1</span> || b[i].flag == <span class="number">3</span>) {</span><br><span class="line">                    sum += <span class="built_in">max</span>(b[i].x, b[i].z);</span><br><span class="line">                    b[i].flag = <span class="number">0</span>;</span><br><span class="line">                    b[i].y = <span class="number">0</span>;</span><br><span class="line">                }</span><br><span class="line">            }</span><br><span class="line">            <span class="built_in">sort</span>(b, b + n, cmp_y);</span><br><span class="line">            <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n; i++) {</span><br><span class="line">                <span class="keyword">if</span> (cnt &lt;= n/<span class="number">2</span>) {</span><br><span class="line">                    sum += b[i].y;</span><br><span class="line">                    b[i].flag = <span class="number">0</span>;</span><br><span class="line">                    cnt++;</span><br><span class="line">                } <span class="keyword">else</span> {</span><br><span class="line">                    <span class="keyword">break</span>;</span><br><span class="line">                }</span><br><span class="line">            }</span><br><span class="line">            <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n; i++) {</span><br><span class="line">                <span class="keyword">if</span> (b[i].flag == <span class="number">2</span>) {</span><br><span class="line">                    sum += <span class="built_in">max</span>(b[i].x, b[i].z);</span><br><span class="line">                }</span><br><span class="line">            }</span><br><span class="line">            max_ = <span class="built_in">max</span>(max_, sum);</span><br><span class="line">        } <span class="keyword">else</span> <span class="keyword">if</span> (f3 &gt; n/<span class="number">2</span>) {</span><br><span class="line">            <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n; i++) {</span><br><span class="line">                <span class="keyword">if</span> (b[i].flag == <span class="number">1</span> || b[i].flag == <span class="number">2</span>) {</span><br><span class="line">                    sum += <span class="built_in">max</span>(b[i].x, b[i].y);</span><br><span class="line">                    b[i].flag = <span class="number">0</span>;</span><br><span class="line">                    b[i].z = <span class="number">0</span>;</span><br><span class="line">                }</span><br><span class="line">            }</span><br><span class="line">            <span class="built_in">sort</span>(b, b + n, cmp_z);</span><br><span class="line">            <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n; i++) {</span><br><span class="line">                <span class="keyword">if</span> (cnt &lt;= n/<span class="number">2</span>) {</span><br><span class="line">                    sum += b[i].z;</span><br><span class="line">                    b[i].flag = <span class="number">0</span>;</span><br><span class="line">                    cnt++;</span><br><span class="line">                } <span class="keyword">else</span> {</span><br><span class="line">                    <span class="keyword">break</span>;</span><br><span class="line">                }</span><br><span class="line">            }</span><br><span class="line">            <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n; i++) {</span><br><span class="line">                <span class="keyword">if</span> (b[i].flag == <span class="number">3</span>) {</span><br><span class="line">                    sum += <span class="built_in">max</span>(b[i].x, b[i].y);</span><br><span class="line">                }</span><br><span class="line">            }</span><br><span class="line">            max_ = <span class="built_in">max</span>(max_, sum);</span><br><span class="line">        }</span><br><span class="line">        <span class="built_in">sort</span>(b, b + n, cmp_x);</span><br><span class="line">        sum = <span class="number">0</span>, cnt = <span class="number">1</span>, cnt_ = <span class="number">0</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n; i++) {</span><br><span class="line">            <span class="keyword">if</span> (cnt &lt;= n / <span class="number">2</span>) {</span><br><span class="line">                <span class="keyword">if</span> (b[i].x &lt; b[i].y || b[i].x &lt; b[i].z) {</span><br><span class="line">                    <span class="type">int</span> c = <span class="built_in">max</span>(b[n / <span class="number">2</span> + cnt_].y, b[n / <span class="number">2</span> + cnt_].z) - b[n / <span class="number">2</span> + cnt_].x;</span><br><span class="line">                    <span class="type">int</span> d = <span class="built_in">max</span>(b[i].y, b[i].z) - b[i].x;</span><br><span class="line">                    <span class="keyword">if</span> (d &gt; c &amp;&amp; (n / <span class="number">2</span> + cnt_) &lt; n) {</span><br><span class="line">                        <span class="keyword">continue</span>;</span><br><span class="line">                        cnt_++;</span><br><span class="line">                    } <span class="keyword">else</span> {</span><br><span class="line">                        sum += b[i].x;</span><br><span class="line">                        cnt++;</span><br><span class="line">                        b[i].x = <span class="number">0</span>;</span><br><span class="line">                        b[i].y = <span class="number">0</span>;</span><br><span class="line">                        b[i].z = <span class="number">0</span>;</span><br><span class="line">                    }</span><br><span class="line">                } <span class="keyword">else</span> {</span><br><span class="line">                    sum += b[i].x;</span><br><span class="line">                    cnt++;</span><br><span class="line">                    b[i].x = <span class="number">0</span>;</span><br><span class="line">                    b[i].y = <span class="number">0</span>;</span><br><span class="line">                    b[i].z = <span class="number">0</span>;</span><br><span class="line">                }</span><br><span class="line">            } <span class="keyword">else</span> {</span><br><span class="line">                <span class="keyword">break</span>;</span><br><span class="line">            }</span><br><span class="line">        }</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> j = n / <span class="number">2</span>; j &lt; n; j++) {</span><br><span class="line">            sum += <span class="built_in">max</span>(b[j].y, b[j].z);</span><br><span class="line">        }</span><br><span class="line">        max_ = <span class="built_in">max</span>(max_, sum);</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n; i++) {</span><br><span class="line">            b[i].x = a[i].x;</span><br><span class="line">            b[i].y = a[i].y;</span><br><span class="line">            b[i].z = a[i].z;</span><br><span class="line">        }</span><br><span class="line">        <span class="built_in">sort</span>(b, b + n, cmp_y);</span><br><span class="line">        sum = <span class="number">0</span>, cnt = <span class="number">1</span>, cnt_ = <span class="number">0</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n; i++) {</span><br><span class="line">            <span class="keyword">if</span> (cnt &lt;= n / <span class="number">2</span>) {</span><br><span class="line">                <span class="keyword">if</span> (b[i].y &lt; b[i].x || b[i].y &lt; b[i].z) {</span><br><span class="line">                    <span class="type">int</span> c = <span class="built_in">max</span>(b[n / <span class="number">2</span> + cnt_].x, b[n / <span class="number">2</span> + cnt_].z) - b[n / <span class="number">2</span> + cnt_].y;</span><br><span class="line">                    <span class="type">int</span> d = <span class="built_in">max</span>(b[i].x, b[i].z) - b[i].y;</span><br><span class="line">                    <span class="keyword">if</span> (d &gt; c &amp;&amp; (n / <span class="number">2</span> + cnt_) &lt; n) {</span><br><span class="line">                        <span class="keyword">continue</span>;</span><br><span class="line">                        cnt_++;</span><br><span class="line">                    } <span class="keyword">else</span> {</span><br><span class="line">                        sum += b[i].y;</span><br><span class="line">                        cnt++;</span><br><span class="line">                        b[i].x = <span class="number">0</span>;</span><br><span class="line">                        b[i].y = <span class="number">0</span>;</span><br><span class="line">                        b[i].z = <span class="number">0</span>;</span><br><span class="line">                    }</span><br><span class="line">                } <span class="keyword">else</span> {</span><br><span class="line">                    sum += b[i].y;</span><br><span class="line">                    cnt++;</span><br><span class="line">                    b[i].x = <span class="number">0</span>;</span><br><span class="line">                    b[i].y = <span class="number">0</span>;</span><br><span class="line">                    b[i].z = <span class="number">0</span>;</span><br><span class="line">                }</span><br><span class="line"></span><br><span class="line">            } <span class="keyword">else</span> {</span><br><span class="line">                <span class="keyword">break</span>;</span><br><span class="line">            }</span><br><span class="line">        }</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> j = n / <span class="number">2</span>; j &lt; n; j++) {</span><br><span class="line">            sum += <span class="built_in">max</span>(b[j].x, b[j].z);</span><br><span class="line">        }</span><br><span class="line">        max_ = <span class="built_in">max</span>(max_, sum);</span><br><span class="line">        <span class="built_in">sort</span>(a, a + n, cmp_z);</span><br><span class="line">        sum = <span class="number">0</span>, cnt = <span class="number">1</span>, cnt_ = <span class="number">0</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n; i++) {</span><br><span class="line">            <span class="keyword">if</span> (cnt &lt;= n / <span class="number">2</span>) {</span><br><span class="line">                <span class="keyword">if</span> (b[i].z &lt; b[i].y || b[i].z &lt; b[i].x) {</span><br><span class="line">                    <span class="type">int</span> c = <span class="built_in">max</span>(b[n / <span class="number">2</span> + cnt_].y, b[n / <span class="number">2</span> + cnt_].x) - b[n / <span class="number">2</span> + cnt_].z;</span><br><span class="line">                    <span class="type">int</span> d = <span class="built_in">max</span>(b[i].y, b[i].x) - b[i].z;</span><br><span class="line">                    <span class="keyword">if</span> (d &gt; c &amp;&amp; (n / <span class="number">2</span> + cnt_) &lt; n) {</span><br><span class="line">                        <span class="keyword">continue</span>;</span><br><span class="line">                        cnt_++;</span><br><span class="line">                    } <span class="keyword">else</span> {</span><br><span class="line">                        sum += b[i].z;</span><br><span class="line">                        cnt++;</span><br><span class="line">                        b[i].x = <span class="number">0</span>;</span><br><span class="line">                        b[i].y = <span class="number">0</span>;</span><br><span class="line">                        b[i].z = <span class="number">0</span>;</span><br><span class="line">                    }</span><br><span class="line">                } <span class="keyword">else</span> {</span><br><span class="line">                    sum += b[i].z;</span><br><span class="line">                    cnt++;</span><br><span class="line">                    b[i].x = <span class="number">0</span>;</span><br><span class="line">                    b[i].y = <span class="number">0</span>;</span><br><span class="line">                    b[i].z = <span class="number">0</span>;</span><br><span class="line">                }</span><br><span class="line">            } <span class="keyword">else</span> {</span><br><span class="line">                <span class="keyword">break</span>;</span><br><span class="line">            }</span><br><span class="line">        }</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> j = n / <span class="number">2</span>; j &lt; n; j++) {</span><br><span class="line">            sum += <span class="built_in">max</span>(b[j].y, b[j].x);</span><br><span class="line">        }</span><br><span class="line">        max_ = <span class="built_in">max</span>(max_, sum);</span><br><span class="line">        cout &lt;&lt; max_ &lt;&lt; endl;</span><br><span class="line">    }</span><br><span class="line">}</span><br><span class="line"></span><br></pre></td></tr></table></figure></div>
+<p class="foot">zifuneko's Blog · 源码存档</p>
+</div>
+</body>
+</html>
