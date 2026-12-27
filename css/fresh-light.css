@@ -796,8 +796,8 @@ hr.custom-hr::after,
 .cc-calendar .cc-updated {
   margin: -6px 0 12px;
   text-align: right;
-  font-size: 0.78em;
-  color: #9aabbd;
+  font-size: 0.72em;
+  color: #b6c3d0;
   letter-spacing: 0.02em;
 }
 .cc-calendar .cc-updated:empty { display: none; }
