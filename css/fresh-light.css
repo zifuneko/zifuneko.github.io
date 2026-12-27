@@ -1291,11 +1291,11 @@ hr.custom-hr::after,
 }
 .tag-cloud-list a:hover,
 .card-tag-cloud a:hover {
-  background: linear-gradient(132deg, #7fb0ea 0%, #a99bd6 58%, #e6a8c6 100%) !important;
+  background: linear-gradient(132deg, #d2e7fb 0%, #e2d8f4 58%, #f9d6e6 100%) !important;
   border-color: transparent !important;
-  color: #ffffff !important;
+  color: #35648f !important;
   transform: translateY(-2px) !important;
-  box-shadow: 0 10px 22px -14px rgba(61, 110, 169, 0.7) !important;
+  box-shadow: 0 8px 18px -14px rgba(90, 140, 195, 0.35) !important;
 }
 /* 主题自带的扫光与整体缩放在浅色胶囊上会显脏，关掉 */
 .tag-cloud-list a::before { display: none !important; }
