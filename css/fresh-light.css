@@ -1300,3 +1300,109 @@ hr.custom-hr::after,
 /* 主题自带的扫光与整体缩放在浅色胶囊上会显脏，关掉 */
 .tag-cloud-list a::before { display: none !important; }
 .tag-cloud-list:hover a:not(:hover) { opacity: 1 !important; transform: none !important; }
+
+/* ============================================================
+   书架 /books/  （Books 板块：书封卡片 + 站内阅读器）
+   ============================================================ */
+
+.bk-lede {
+  margin: 0 0 30px;
+  font-size: 1.12rem; font-weight: 700; color: #33465c;
+  letter-spacing: 0.02em;
+}
+.bk-lede ~ .bk-lede { margin-top: 40px; }
+.bk-intro { margin: 0 0 26px; }
+.bk-intro p { margin: 0 0 8px; color: #46607a; font-size: 0.94rem; line-height: 1.85; }
+.bk-intro strong { color: #35648f; font-weight: 700; }
+.bk-intro .bk-note { color: #93a5b8; font-size: 0.84rem; margin-top: 2px; }
+
+.bk-subject { margin-bottom: 30px; }
+.bk-subject-title {
+  display: flex; align-items: baseline; gap: 10px;
+  margin: 0 0 14px; padding: 0;
+  font-size: 1.02rem; font-weight: 700; color: #33465c;
+  letter-spacing: 0.02em;
+}
+.bk-subject-title::before,
+.bk-subject-title::after { content: none !important; display: none !important; }
+.bk-subject-count {
+  font-size: 0.74rem; font-weight: 400; color: #9fb0c1;
+  background: #eef4fb; border-radius: 999px; padding: 1px 9px;
+}
+
+.bk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 20px 16px;
+}
+
+.bk-card {
+  display: flex; flex-direction: column;
+  text-decoration: none !important;
+  color: inherit !important;
+  border-radius: 12px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.bk-card:hover { transform: translateY(-4px); }
+
+.bk-cover {
+  position: relative; display: block;
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+  padding: 16px 12px 14px 20px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px -10px rgba(70, 110, 160, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+}
+.bk-cover::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 7px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.04);
+}
+.bk-cover::after {
+  content: ""; position: absolute; right: -18px; bottom: -22px;
+  width: 74px; height: 74px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.34);
+}
+.bk-cover-brand {
+  display: block; font-size: 0.6rem; letter-spacing: 0.28em;
+  color: rgba(60, 80, 105, 0.55); margin-bottom: 10px;
+}
+.bk-cover-subject {
+  display: block; font-size: 1.22rem; font-weight: 800; color: #2f465f;
+  letter-spacing: 0.06em; line-height: 1.2;
+}
+.bk-cover-vol {
+  display: block; margin-top: 8px;
+  font-size: 0.72rem; line-height: 1.5; color: rgba(50, 70, 95, 0.7);
+  word-break: break-all;
+}
+
+.bk-card-meta { display: block; padding: 9px 3px 0; }
+.bk-card-name {
+  display: block; font-size: 0.78rem; line-height: 1.45; color: #54697f;
+  overflow: hidden; text-overflow: ellipsis; display: -webkit-box;
+  -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.bk-card-open {
+  display: inline-block; margin-top: 5px;
+  font-size: 0.7rem; color: #7b9ec4;
+  border-bottom: 1px solid rgba(123, 158, 196, 0.35);
+}
+.bk-card:hover .bk-card-open { color: #4a7fb5; border-color: rgba(74, 127, 181, 0.6); }
+
+/* 科目色系（浅底，与站点浅色主题一致） */
+.bk-tone-chn  .bk-cover { background: linear-gradient(150deg, #fbdcea 0%, #f6e8f6 55%, #e9e3fa 100%); }
+.bk-tone-math .bk-cover { background: linear-gradient(150deg, #d8eafb 0%, #e4f1fd 55%, #eef4fb 100%); }
+.bk-tone-eng  .bk-cover { background: linear-gradient(150deg, #d6ecf0 0%, #e3f4f4 55%, #eef8f2 100%); }
+.bk-tone-phy  .bk-cover { background: linear-gradient(150deg, #dde3fb 0%, #e8eafc 55%, #f2f4fd 100%); }
+.bk-tone-chem .bk-cover { background: linear-gradient(150deg, #d7f0e4 0%, #e5f6ee 55%, #eff9f3 100%); }
+.bk-tone-bio  .bk-cover { background: linear-gradient(150deg, #e0f2d7 0%, #ebf6e4 55%, #f4faf0 100%); }
+.bk-tone-his  .bk-cover { background: linear-gradient(150deg, #f6ebd3 0%, #f9f2e2 55%, #fbf7ef 100%); }
+.bk-tone-geo  .bk-cover { background: linear-gradient(150deg, #d9edf4 0%, #e6f3f7 55%, #f0f8fa 100%); }
+.bk-tone-pol  .bk-cover { background: linear-gradient(150deg, #fbe5d6 0%, #fdf0e6 55%, #fef7f1 100%); }
+
+@media (max-width: 768px) {
+  .bk-grid { grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 16px 12px; }
+  .bk-cover-subject { font-size: 1.02rem; }
+}

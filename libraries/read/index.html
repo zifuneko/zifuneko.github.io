@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>资料库</title>
+  <link rel="icon" href="/favicon.ico">
+  <style>
+    :root {
+      --ink: #33465c;
+      --dim: #7b93ab;
+      --line: #e2edf8;
+      --bg: #f7fafd;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font: 14px/1.6 'HarmonyOS Sans SC', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .bar {
+      flex: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 46px;
+      padding: 0 14px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 1px 3px rgba(120, 160, 200, 0.08);
+    }
+    .bar a {
+      flex: none;
+      color: #4a7fb5;
+      text-decoration: none;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f7fd;
+      border: 1px solid var(--line);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .bar a:hover { background: #e6f1fb; color: #35648f; }
+    .bar .title {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bar .hint { flex: none; font-size: 12px; color: var(--dim); }
+    .frame-wrap { flex: 1; min-height: 0; position: relative; background: var(--bg); }
+    iframe { width: 100%; height: 100%; border: 0; display: block; background: var(--bg); }
+    .empty {
+      position: absolute; inset: 0;
+      display: none;
+      align-items: center; justify-content: center;
+      flex-direction: column; gap: 10px;
+      color: var(--dim); font-size: 13.5px; text-align: center; padding: 24px;
+    }
+    .empty.show { display: flex; }
+    .empty a { color: #4a7fb5; }
+    @media (max-width: 640px) {
+      .bar .hint { display: none; }
+      .bar .title { font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <a href="/libraries/">← 返回资料库</a>
+    <span class="title" id="tt">答案</span>
+    <a class="hint" id="origin" href="#" target="_blank" rel="noopener" hidden>原件</a>
+  </div>
+  <div class="frame-wrap">
+    <iframe id="fr" title="PDF 阅读器"></iframe>
+    <div class="empty" id="empty">
+      <p id="empty-msg">没找到这份答案的链接。</p>
+      <a href="/libraries/">回到资料库</a>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var ALLOW_HOST = 'hhykw-max-public.oss-cn-shenzhen.aliyuncs.com';
+      var q = new URLSearchParams(location.search);
+      var file = q.get('f') || '';
+      var title = q.get('t') || '答案';
+      var frame = document.getElementById('fr');
+      var tt = document.getElementById('tt');
+      var empty = document.getElementById('empty');
+      var emptyMsg = document.getElementById('empty-msg');
+      if (tt) tt.textContent = title;
+      document.title = title + ' | 资料库';
+      var ok = false;
+      try {
+        var u = new URL(file, location.href);
+        var sameOrigin = (u.origin === location.origin);
+        ok = /\.pdf$/i.test(u.pathname) &&
+          (u.hostname === ALLOW_HOST || (sameOrigin && u.pathname.indexOf('/libraries/files/') === 0));
+      } catch (e) { ok = false; }
+      if (!ok) {
+        if (emptyMsg) emptyMsg.textContent = '这份答案的链接不合法，回资料库重新选一本。';
+        if (empty) empty.classList.add('show');
+        return;
+      }
+      frame.src = file;
+    })();
+  </script>
+</body>
+</html>
