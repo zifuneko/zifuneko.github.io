@@ -1406,3 +1406,112 @@ hr.custom-hr::after,
   .bk-grid { grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 16px 12px; }
   .bk-cover-subject { font-size: 1.02rem; }
 }
+
+/* ===== 自动相册 {% auto_gallery %} ===== */
+.auto-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 18px 16px;
+  margin: 22px 0 8px;
+}
+.ag-item {
+  margin: 0;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--light-grey, #e8eff7);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px -14px rgba(70, 110, 160, 0.5);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.ag-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px -16px rgba(120, 130, 190, 0.55);
+}
+.ag-link {
+  display: block;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(150deg, #eef4fb, #f6eef6);
+  overflow: hidden;
+  text-decoration: none !important;
+}
+.ag-img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+.ag-item:hover .ag-img { transform: scale(1.04); }
+.ag-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 10px;
+}
+.ag-name {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 0 11px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--font-color, #43536a);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ag-copy {
+  flex: none;
+  padding: 4px 9px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #5d7fa8;
+  background: #f1f6fc;
+  border: 1px solid #dde8f4;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.ag-copy:hover {
+  background: #e3eefb;
+  border-color: #c2dcf7;
+  color: #3a6ea5;
+}
+.ag-copy.is-copied {
+  background: #e8f7ee;
+  border-color: #bfe6cc;
+  color: #3a9d5d;
+}
+.ag-empty {
+  margin: 18px 0;
+  padding: 18px 20px;
+  border: 1px dashed var(--dark-grey, #d2dde8);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--card-meta, #8b9bb0);
+  font-size: 0.9rem;
+}
+@media (max-width: 768px) {
+  .auto-gallery { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px 12px; }
+}
+
+/* ===== 繁体模式按需字体（仅 html[lang=zh-TW] 时引用，简体不下载） ===== */
+@font-face {
+  font-family: "Noto Sans TC Web";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/noto-sans-tc-subset.woff2") format("woff2");
+  unicode-range: U+2E80-2EFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF,
+    U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+}
+
+/* 主题切繁体时 tw_cn.js 会把 <html lang> 设为 zh-TW；西文仍走 SF/Inter，
+   中文优先 Noto TC，避免简体子集缺字逐字回退雅黑造成繁简字形不一。
+   代码区有独立 code 字体栈且不参与简繁转换，不受影响、不加载本字体。 */
+html[lang="zh-TW"] body {
+  font-family: "SF Pro Display", "Inter", "Noto Sans TC Web",
+    "HarmonyOS Sans SC", "PingFang TC", "Microsoft JhengHei",
+    "PingFang SC", "Microsoft YaHei", sans-serif;
+}

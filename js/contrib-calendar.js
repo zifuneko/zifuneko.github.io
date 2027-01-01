@@ -46,6 +46,24 @@
     return date.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (d < 10 ? '0' + d : d);
   }
 
+  function addDays(date, n) {
+    var d = new Date(date.getTime());
+    d.setDate(d.getDate() + n);
+    return d;
+  }
+
+  // 某一天所在周的周日（与数据生成器的对齐方式一致）
+  function sundayOf(date) {
+    var d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    d.setDate(d.getDate() - d.getDay());
+    return d;
+  }
+
+  // YYYY-MM-DD 可直接按字符串比较，判断是否落在 [start, end] 闭区间
+  function inRange(key, startKey, endKey) {
+    return key >= startKey && key <= endKey;
+  }
+
   // 构建时间 → 「2026 年 12 月 27 日 11:05」，告诉读者这份数据是何时统计的
   function formatStamp(iso) {
     var d = new Date(iso);
@@ -214,14 +232,19 @@
     fillWidth(weekIndex);
 
     var totals = yearData.totals || { activeDays: 0, posts: 0, commits: 0 };
+    var rangeStart = yearData.start;
+    var rangeEnd = yearData.end;
     var yearCodeFiles = 0;
     var yearScore = 0;
-    var yearPrefix = String(yearData.year);
+    var scoreKeys = {};
     Object.keys(codeDays).forEach(function (k) {
-      if (k.slice(0, 4) === yearPrefix) yearCodeFiles += codeDays[k].length;
+      if (!inRange(k, rangeStart, rangeEnd)) return;
+      yearCodeFiles += codeDays[k].length;
+      scoreKeys[k] = true;
     });
-    Object.keys(days).concat(Object.keys(codeDays)).forEach(function (k) {
-      if (yearPrefix !== k.slice(0, 4)) return;
+    Object.keys(days).forEach(function (k) { scoreKeys[k] = true; });
+    Object.keys(scoreKeys).forEach(function (k) {
+      if (!inRange(k, rangeStart, rangeEnd)) return;
       yearScore += scoreOf(days[k], codeDays[k]);
     });
 
@@ -250,9 +273,8 @@
   // 只写代码、没发文章也没提交的日子也算「有记录」
   function countCodeDays(yearData) {
     var extra = 0;
-    var yearStr = String(yearData.year);
     Object.keys(codeDays).forEach(function (k) {
-      if (k.slice(0, 4) !== yearStr) return;
+      if (!inRange(k, yearData.start, yearData.end)) return;
       var info = yearData.days[k];
       if (!info || !info.count) extra += 1;
     });
@@ -472,11 +494,7 @@
 
   if (yearEl) {
     yearEl.addEventListener('change', function () {
-      var year = Number(yearEl.value);
-      var target = null;
-      for (var i = 0; i < allYears.length; i++) {
-        if (allYears[i].year === year) { target = allYears[i]; break; }
-      }
+      var target = findView(yearEl.value);
       if (!target) return;
       buildGrid(target);
       var todayCell = weeksEl.querySelector('.cc-cell[data-date="' + todayKey + '"]');
@@ -491,19 +509,115 @@
   }
 
   var allYears = [];
+  var views = [];
+
+  // 把刚开头、只有寥寥几天的当前年合并成「最近一年」滚动窗口（约 53 周），
+  // 下拉里只保留它和已经走完的完整自然年，避免年初一大片空白。
+  function buildViews(years, today) {
+    var list = [];
+    var endDate = parseKey(today);
+    var startDate = addDays(sundayOf(endDate), -52 * 7);
+    var startKey = keyOf(startDate);
+    var endKey = today;
+
+    var merged = {};
+    var posts = 0;
+    var commits = 0;
+    var activeDays = 0;
+
+    years.forEach(function (y) {
+      Object.keys(y.days || {}).forEach(function (k) {
+        if (!inRange(k, startKey, endKey) || merged[k]) return;
+        var entry = y.days[k];
+        merged[k] = entry;
+        posts += (entry.posts || []).length;
+        commits += (entry.commits || []).length;
+        if ((entry.posts || []).length + (entry.commits || []).length > 0) activeDays += 1;
+      });
+    });
+
+    list.push({
+      key: 'recent',
+      label: '最近',
+      year: 'recent',
+      start: startKey,
+      end: endKey,
+      days: merged,
+      totals: { activeDays: activeDays, posts: posts, commits: commits }
+    });
+
+    var currentYear = Number(today.slice(0, 4));
+    var byYear = {};
+    years.forEach(function (y) { byYear[String(y.year)] = y; });
+
+    // 代码归档可能早于博客文章和 git 初始化（例如 2024 年的源码），
+    // 这些只存在于 code-index 的年份也要补进下拉，否则跨年滚动后就选不到了。
+    Object.keys(codeDays).forEach(function (k) {
+      var y = k.slice(0, 4);
+      if (!byYear[y]) byYear[y] = null; // 占位：该年没有文章/提交，只有代码
+    });
+
+    Object.keys(byYear).sort().reverse().forEach(function (yearStr) {
+      var y = byYear[yearStr];
+      if (y) {
+        // 还没走完的当前自然年已被「最近」覆盖，不再单独占一个选项
+        if (Number(y.year) === currentYear && y.end === today) return;
+        list.push({
+          key: yearStr,
+          label: yearStr + ' 年',
+          year: y.year,
+          start: y.start,
+          end: y.end,
+          days: y.days || {},
+          totals: y.totals || { activeDays: 0, posts: 0, commits: 0 }
+        });
+      } else {
+        var yearNum = Number(yearStr);
+        var jan1 = new Date(yearNum, 0, 1);
+        list.push({
+          key: yearStr,
+          label: yearStr + ' 年',
+          year: yearNum,
+          start: keyOf(sundayOf(jan1)),
+          end: yearStr + '-12-31',
+          days: {},
+          totals: { activeDays: 0, posts: 0, commits: 0 }
+        });
+      }
+    });
+
+    return list;
+  }
+
+  function findView(key) {
+    for (var i = 0; i < views.length; i++) {
+      if (views[i].key === String(key)) return views[i];
+    }
+    return null;
+  }
+
+  // 某个日期该落在哪个视图：先找对应的完整自然年，找不到（如刚开头的当前年）就用「最近一年」
+  function viewForKey(dateKey) {
+    var year = Number(dateKey.slice(0, 4));
+    for (var i = 0; i < views.length; i++) {
+      var v = views[i];
+      if (v.key !== 'recent' && Number(v.year) === year && inRange(dateKey, v.start, v.end)) {
+        return v;
+      }
+    }
+    var recent = findView('recent');
+    if (recent && inRange(dateKey, recent.start, recent.end)) return recent;
+    return views[0] || null;
+  }
 
   // 同页内改 hash（比如粘贴 /calendar/#2024-11-03）也要切到那一天，不用整页重载
   window.addEventListener('hashchange', function () {
     var key = readHashKey();
-    if (!key || !allYears.length) return;
-    var year = Number(key.slice(0, 4));
-    var target = null;
-    for (var i = 0; i < allYears.length; i++) {
-      if (Number(allYears[i].year) === year) { target = allYears[i]; break; }
-    }
+    if (!key || !views.length) return;
+    var target = viewForKey(key);
     if (!target) return;
-    if (!currentYearData || Number(currentYearData.year) !== year) {
-      if (yearEl) yearEl.value = String(year);
+    if (!currentYearData || currentYearData.key !== target.key) {
+      if (yearEl) yearEl.value = target.key;
       buildGrid(target);
     }
     var cell = cellOf(key);
@@ -545,24 +659,21 @@
         if (stamp) updatedEl.textContent = '数据更新于 ' + stamp;
       }
 
+      views = buildViews(allYears, todayKey);
+
       if (yearEl) {
         yearEl.innerHTML = '';
-        allYears.forEach(function (item) {
+        views.forEach(function (item) {
           var opt = document.createElement('option');
-          opt.value = String(item.year);
-          opt.textContent = item.year + ' 年';
+          opt.value = item.key;
+          opt.textContent = item.label;
           yearEl.appendChild(opt);
         });
       }
 
       var wantedKey = readHashKey();
-      var wantedYear = wantedKey ? Number(wantedKey.slice(0, 4)) : Number(todayKey.slice(0, 4));
-
-      var initial = allYears[0];
-      for (var i = 0; i < allYears.length; i++) {
-        if (Number(allYears[i].year) === wantedYear) { initial = allYears[i]; break; }
-      }
-      if (yearEl) yearEl.value = String(initial.year);
+      var initial = (wantedKey && viewForKey(wantedKey)) || views[0];
+      if (yearEl) yearEl.value = initial.key;
 
       buildGrid(initial);
 
