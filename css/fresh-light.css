@@ -1280,7 +1280,7 @@ hr.custom-hr::after,
   line-height: 1.6 !important;
   padding: 5px 15px !important;
   margin: 6px 5px !important;
-  border-radius: 999px !important;
+  border-radius: 6px !important;
   border: 1px solid #dbe8f5 !important;
   background: #eef4fb !important;
   color: #4a6f9c !important;
@@ -1522,4 +1522,637 @@ html[lang="zh-TW"] body {
 #article-container figure.highlight {
   content-visibility: auto;
   contain-intrinsic-size: auto 420px;
+}
+
+/* ==========================================================
+   相关推荐 & 上一篇/下一篇：简约白底 + 轻盈边线 + 克制点缀色
+   ========================================================== */
+.relatedPosts > .headline {
+  margin-bottom: 12px;
+  color: #2c3e50;
+  font-size: 1.18em;
+  font-weight: 700;
+}
+.relatedPosts > .headline i {
+  margin-right: 6px;
+  color: #6ba4d9;
+}
+
+.relatedPosts > .relatedPosts-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 768px) {
+  .relatedPosts > .relatedPosts-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+@media (max-width: 560px) {
+  .relatedPosts > .relatedPosts-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.relatedPosts .relatedPosts-list > a.pagination-related {
+  width: auto !important;
+  height: 118px !important;
+  margin: 0 !important;
+}
+
+#pagination.pagination-post {
+  gap: 12px;
+  overflow: visible !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#pagination.pagination-post .pagination-related {
+  height: 108px !important;
+}
+
+.relatedPosts .pagination-related,
+#pagination.pagination-post .pagination-related {
+  position: relative;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  border: 1px solid #e6eef7;
+  box-shadow: 0 2px 10px -8px rgba(44, 62, 80, 0.18);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.relatedPosts .pagination-related::after,
+#pagination.pagination-post .pagination-related::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 10px 0 0 10px;
+  background: #8ab8e6;
+  opacity: 0.7;
+  transition: opacity 0.2s ease, width 0.2s ease;
+}
+
+#pagination.pagination-post .pagination-related.next-post::after {
+  left: auto;
+  right: 0;
+  border-radius: 0 10px 10px 0;
+  background: #eba7bf;
+}
+
+.relatedPosts .pagination-related:hover,
+#pagination.pagination-post .pagination-related:hover {
+  transform: translateY(-2px);
+  background: #fcfdff !important;
+  border-color: #c8ddf2;
+  box-shadow: 0 10px 24px -14px rgba(74, 118, 168, 0.28);
+}
+
+#pagination.pagination-post .pagination-related.next-post:hover {
+  border-color: #f0cad7;
+  background: #fffcfd !important;
+  box-shadow: 0 10px 24px -14px rgba(210, 128, 158, 0.26);
+}
+
+.relatedPosts .pagination-related:hover::after,
+#pagination.pagination-post .pagination-related:hover::after {
+  opacity: 1;
+}
+
+/* 无封面图时隐藏纯色占位 div，保持白卡干净利落 */
+.relatedPosts .pagination-related div.cover,
+#pagination.pagination-post .pagination-related div.cover {
+  display: none !important;
+}
+
+/* 有封面图时作为极淡的质感底图 */
+.relatedPosts .pagination-related img.cover,
+#pagination.pagination-post .pagination-related img.cover {
+  opacity: 0.14 !important;
+  filter: saturate(0.85);
+}
+.relatedPosts .pagination-related:hover img.cover,
+#pagination.pagination-post .pagination-related:hover img.cover {
+  opacity: 0.22 !important;
+}
+
+.relatedPosts .pagination-related .info .info-1,
+.relatedPosts .pagination-related .info .info-2,
+#pagination.pagination-post .pagination-related .info .info-1,
+#pagination.pagination-post .pagination-related .info .info-2 {
+  padding: 16px 24px !important;
+}
+
+.relatedPosts .pagination-related .info .info-1 .info-item-1,
+#pagination.pagination-post .pagination-related .info .info-1 .info-item-1 {
+  color: #93a6b8 !important;
+  font-size: 11.5px !important;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.relatedPosts .pagination-related .info .info-1 .info-item-2,
+#pagination.pagination-post .pagination-related .info .info-1 .info-item-2 {
+  color: #2c3e50 !important;
+  font-size: 0.98em !important;
+  font-weight: 700 !important;
+  line-height: 1.45 !important;
+}
+
+.relatedPosts .pagination-related:hover .info .info-1 .info-item-2,
+#pagination.pagination-post .pagination-related:hover .info .info-1 .info-item-2 {
+  color: #3d79b8 !important;
+}
+#pagination.pagination-post .pagination-related.next-post:hover .info .info-1 .info-item-2 {
+  color: #c26486 !important;
+}
+
+/* 悬停不再翻转显示自动摘要，保持卡片干净利落 */
+.relatedPosts .pagination-related .info .info-2,
+#pagination.pagination-post .pagination-related .info .info-2 {
+  display: none !important;
+}
+.relatedPosts .pagination-related:hover .info .info-1,
+#pagination.pagination-post .pagination-related:hover .info .info-1 {
+  opacity: 1 !important;
+  transform: translate(0, -50%) !important;
+}
+
+/* ==========================================================
+   文章底部标签：圆角收紧为 5px，贴合全站微圆角风格
+   ========================================================== */
+#post .tag_share .post-meta__tags {
+  border-radius: 5px !important;
+  border: 1px solid #dbe8f5 !important;
+  background: #f3f8fd;
+  color: #4a6f9c !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  padding: 1px 9px !important;
+  line-height: 1.6;
+}
+#post .tag_share .post-meta__tags:hover {
+  background: #e2effb !important;
+  border-color: #c1dbf4 !important;
+  color: #2e5d8f !important;
+}
+
+/* ==========================================================
+   首页文章卡片：标题纯洁深墨色，标签左对齐落在日期下方、摘要上方
+   ========================================================== */
+#recent-posts .recent-post-item > .recent-post-info > .article-title {
+  color: #2c3e50 !important;
+  font-size: 1.48rem !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0.01em;
+}
+#recent-posts .recent-post-item > .recent-post-info > .article-title:hover {
+  color: #6ba4d9 !important;
+}
+#recent-posts .home-post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin: 6px 0 8px;
+}
+#recent-posts .home-post-tags .article-sort-tag {
+  border: none;
+  background: #eff5fc;
+  color: #54769b !important;
+  font-size: 11.5px !important;
+  font-weight: 400 !important;
+  padding: 1px 8px;
+  border-radius: 4px;
+}
+#recent-posts .home-post-tags .article-sort-tag:hover {
+  background: #dfecf9;
+  color: #2f5f91 !important;
+}
+#recent-posts .home-post-tags .article-sort-tag.is-year {
+  border: none;
+  background: #fceff4;
+  color: #b46482 !important;
+}
+#recent-posts .home-post-tags .article-sort-tag.is-year:hover {
+  background: #f8dfe9;
+  color: #964465 !important;
+}
+#recent-posts .article-meta.tags {
+  display: none !important;
+}
+
+/* ==========================================================
+   归档页 & 标签页：收紧行距、放大标题、缩小标签尺寸
+   ========================================================== */
+#archive .article-sort-item,
+#tag .article-sort-item {
+  margin: 0 0 8px 10px !important;
+  transition: opacity 0.18s ease;
+}
+
+#archive .article-sort-item.no-article-cover,
+#tag .article-sort-item.no-article-cover {
+  height: auto !important;
+  min-height: 46px;
+  padding: 5px 0;
+}
+
+#archive .article-sort-item.year {
+  font-size: 1.38em !important;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 14px 0 6px 10px !important;
+}
+#archive .article-sort-item.year:first-child {
+  margin-top: 0 !important;
+}
+
+#archive .article-sort-item-title,
+#tag .article-sort-item-title {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  line-height: 1.45 !important;
+  color: #2c3e50;
+}
+
+#archive .article-sort-item-time,
+#tag .article-sort-item-time {
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+}
+
+/* 标签页彻底不显示年份大标题 */
+#tag .article-sort-item.year {
+  display: none !important;
+}
+
+/* 文章列表里的标签与年份假标签：轻量 11px、统一不加粗 */
+.article-sort-item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.article-sort-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  border-radius: 4px;
+  border: 1px solid #e2ecf6;
+  background: #f3f7fc;
+  color: #5b7b9e !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 1.55;
+  text-decoration: none !important;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.article-sort-tag:hover {
+  background: #e1eefb;
+  border-color: #c6ddf4;
+  color: #2f5f91 !important;
+}
+.article-sort-tag.is-current {
+  background: #e3effb;
+  border-color: #bfd7ef;
+  color: #2e5d8f !important;
+  font-weight: 400 !important;
+}
+
+/* 年份假标签：浅粉玫瑰色，不加粗，明显区别于普通蓝色标签 */
+.article-sort-tag.is-year {
+  border-color: #f3d6e1;
+  background: #fdf2f6;
+  color: #b46482 !important;
+  font-weight: 400 !important;
+  font-variant-numeric: tabular-nums;
+}
+.article-sort-tag.is-year:hover {
+  background: #fae2eb;
+  border-color: #eac1d1;
+  color: #964465 !important;
+}
+
+/* 归档页筛选：隐藏不匹配的文章和空年份 */
+#archive .article-sort-item.is-filtered-out {
+  display: none !important;
+}
+
+/* ==========================================================
+   归档页多选筛选面板
+   ========================================================== */
+.archive-filter {
+  margin: 4px 0 22px 10px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #e3edf7;
+  background: linear-gradient(155deg, #f8fbff 0%, #fdf8fb 100%);
+}
+
+.archive-filter .af-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.archive-filter .af-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #2c3e50;
+}
+.archive-filter .af-title i {
+  margin-right: 4px;
+  color: #6ba4d9;
+  font-size: 0.85em;
+}
+
+.archive-filter .af-count {
+  font-size: 0.8rem;
+  color: #8496a8;
+}
+
+.archive-filter .af-clear {
+  margin-left: auto;
+  padding: 2px 10px;
+  border-radius: 5px;
+  border: 1px solid #e6d7e2;
+  background: #ffffff;
+  color: #a15c79;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+.archive-filter .af-clear:hover {
+  background: #fdf0f5;
+  border-color: #ecc5d4;
+}
+
+.archive-filter .af-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.archive-filter .af-label {
+  flex: 0 0 34px;
+  padding-top: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #7f94ab;
+}
+
+.archive-filter .af-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+}
+
+.archive-filter .af-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 5px;
+  border: 1px solid #dbe8f5;
+  background: #ffffff;
+  color: #4a6f9c;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.archive-filter .af-chip:hover {
+  background: #eef4fb;
+  border-color: #c2dcf7;
+}
+.archive-filter .af-chip.is-active {
+  background: #6ba4d9;
+  border-color: #6ba4d9;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.archive-filter .af-chip.is-year {
+  border-color: #f4d3df;
+  color: #b05c7d;
+  font-variant-numeric: tabular-nums;
+}
+.archive-filter .af-chip.is-year:hover {
+  background: #fdf0f5;
+  border-color: #ebbfd0;
+}
+.archive-filter .af-chip.is-year.is-active {
+  background: #e38da9;
+  border-color: #e38da9;
+  color: #ffffff;
+}
+
+.archive-filter .af-chip-num {
+  font-size: 0.72em;
+  opacity: 0.72;
+}
+
+.archive-filter .af-empty {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px dashed #d5e2ef;
+  background: rgba(255, 255, 255, 0.7);
+  color: #8496a8;
+  font-size: 0.84rem;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .archive-filter {
+    margin-left: 0;
+    padding: 12px;
+  }
+  .archive-filter .af-row {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .archive-filter .af-label {
+    flex: none;
+    padding-top: 0;
+  }
+}
+
+/* ==========================================================
+   归档页排版精修：日期列对齐、条目单行、年份分组分隔
+   ========================================================== */
+
+/* 时间轴竖线到底部渐隐，收口不秃 */
+:is(#archive, #tag) .article-sort {
+  border-left: none !important;
+  background-image: linear-gradient(to bottom, #dcebf9 0%, #dcebf9 calc(100% - 48px), rgba(220, 235, 249, 0) 100%);
+  background-size: 2px 100%;
+  background-repeat: no-repeat;
+  background-position: left top;
+}
+
+/* 时间轴圆点：条目小空心蓝、年份大实心粉，大小分层但圆心全落在 66px */
+:is(#archive, #tag) .article-sort-item::before,
+:is(#archive, #tag) .article-sort-item.year::before {
+  top: 50% !important;
+  border-style: solid !important;
+  border-radius: 50% !important;
+  box-sizing: content-box !important;
+  transform: translateY(-50%) !important;
+}
+/* 条目：外径 10px（95 - 34 + 5 = 66） */
+:is(#archive, #tag) .article-sort-item::before {
+  left: -34px !important;
+  width: 4px !important;
+  height: 4px !important;
+  border-width: 3px !important;
+  border-color: #a9c8e8 !important;
+  background: #ffffff !important;
+}
+/* 年份：外径 20px（95 - 39 + 10 = 66），空心粉圈 */
+:is(#archive, #tag) .article-sort-item.year::before {
+  left: -39px !important;
+  width: 14px !important;
+  height: 14px !important;
+  border-width: 3px !important;
+  border-color: #efb9cb !important;
+  background: #ffffff !important;
+}
+
+/* 条目：紧凑单行，悬停淡蓝底，去掉生硬的整块间距 */
+:is(#archive, #tag) .article-sort-item {
+  margin: 0 0 2px 10px !important;
+  padding: 8px 10px 8px 4px !important;
+  min-height: 0 !important;
+  border-radius: 8px;
+  transition: background-color 0.16s ease;
+}
+:is(#archive, #tag) .article-sort-item:hover {
+  background: #f5f9fe;
+}
+:is(#archive, #tag) .article-sort-item.no-article-cover {
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 8px 10px 8px 4px !important;
+}
+
+/* 信息行：日期 | 标题 | 标签 三段横向对齐 */
+:is(#archive, #tag) .article-sort-item-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 !important;
+  min-width: 0;
+}
+
+/* 日期列固定宽度、数字等宽，保证纵向整齐 */
+:is(#archive, #tag) .article-sort-item-time {
+  order: 1;
+  flex: 0 0 96px;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  color: #8fa3b8 !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+:is(#archive, #tag) .article-sort-item-time i {
+  margin-right: 5px;
+  font-size: 11px;
+  color: #c2d2e2;
+}
+:is(#archive, #tag) .article-sort-item-time time {
+  padding-left: 0;
+}
+
+/* 标题：单行省略，悬停不再横向抖动 */
+:is(#archive, #tag) .article-sort-item-title {
+  order: 2;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: block !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 1.62 !important;
+  color: #2c3e50;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: unset !important;
+}
+:is(#archive, #tag) .article-sort-item-title:hover {
+  transform: none !important;
+  color: #4d84bd !important;
+}
+
+/* 标签靠右、不换行，占宽不超过四成，标题始终有空间 */
+:is(#archive, #tag) .article-sort-item-tags {
+  order: 3;
+  flex: 0 1 auto;
+  max-width: 42%;
+  margin-top: 0;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+/* 年份分组：当成二级大标题，字号压过条目、上下留白、底部细线收口 */
+:is(#archive, #tag) .article-sort-item.year {
+  font-size: 2em !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  letter-spacing: 0.04em;
+  color: #1a2c3e !important;
+  margin: 34px 0 14px 10px !important;
+  padding: 0 10px 6px 4px !important;
+  border-bottom: 1px solid #d9e7f5;
+}
+:is(#archive, #tag) .article-sort-item.year:hover {
+  background: transparent;
+}
+:is(#archive, #tag) .article-sort-item.year:first-child {
+  margin-top: 4px !important;
+}
+
+/* 页首「全部文章 - N」收敛字号、拉开字距 */
+:is(#archive, #tag) .article-sort-title {
+  font-size: 1.66em !important;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #2c3e50;
+  padding-bottom: 16px;
+}
+
+/* 窄屏：日期列收窄，标签让位 */
+/* 窄屏：日期列收窄、标签让位，保证标题不被挤成几个字 */
+@media (max-width: 768px) {
+  :is(#archive, #tag) .article-sort-item {
+    padding: 8px 2px 8px 2px !important;
+  }
+  :is(#archive, #tag) .article-sort-item-info {
+    gap: 10px;
+  }
+  :is(#archive, #tag) .article-sort-item-time {
+    flex: 0 0 68px;
+    font-size: 11px !important;
+  }
+  :is(#archive, #tag) .article-sort-item-time i {
+    display: none;
+  }
+  :is(#archive, #tag) .article-sort-item-title {
+    font-size: 15px !important;
+  }
+  :is(#archive, #tag) .article-sort-item-tags {
+    display: none !important;
+  }
 }

@@ -1,0 +1,402 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>CSP2024第一轮游记 | zifuneko's Blog</title><meta name="author" content="zifuneko"><meta name="copyright" content="zifuneko"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="CSP2024第一輪遊記 序 乙巳春，天漸暖，怠。偶然起興，忽記起吾去年參賽之遊記忘之寫矣，故今錄去年所作之雜事。但因年代久遠，恐有之忘卻，蓋現僅記得十有六七，望見諒。 ——錄於二零二五年三月七日 文 二零二四年九月二十日，賽前一日。餘檢自身之裝備，繼而戲玩。餘視輿地圖，所處為餘所熟悉之小學，去家不遠，無慮。遂睡。 翌日，餘查自身裝備是否完備，遂行。九時十五，餘達賽之處也，大門敞開，餘與母別，入場">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CSP2024第一轮游记">
+<meta property="og:url" content="https://zifuneko.github.io/posts/3d91872f/index.html">
+<meta property="og:site_name" content="zifuneko&#39;s Blog">
+<meta property="og:description" content="CSP2024第一輪遊記 序 乙巳春，天漸暖，怠。偶然起興，忽記起吾去年參賽之遊記忘之寫矣，故今錄去年所作之雜事。但因年代久遠，恐有之忘卻，蓋現僅記得十有六七，望見諒。 ——錄於二零二五年三月七日 文 二零二四年九月二十日，賽前一日。餘檢自身之裝備，繼而戲玩。餘視輿地圖，所處為餘所熟悉之小學，去家不遠，無慮。遂睡。 翌日，餘查自身裝備是否完備，遂行。九時十五，餘達賽之處也，大門敞開，餘與母別，入場">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://zifuneko.github.io/img/avatar.png">
+<meta property="article:published_time" content="2025-03-07T04:33:30.000Z">
+<meta property="article:modified_time" content="2025-03-07T04:33:30.000Z">
+<meta property="article:author" content="zifuneko">
+<meta property="article:tag" content="OI">
+<meta property="article:tag" content="游记">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://zifuneko.github.io/img/avatar.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "CSP2024第一轮游记",
+  "url": "https://zifuneko.github.io/posts/3d91872f/",
+  "image": "https://zifuneko.github.io/img/avatar.png",
+  "datePublished": "2025-03-07T04:33:30.000Z",
+  "dateModified": "2025-03-07T04:33:30.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "zifuneko",
+      "url": "https://zifuneko.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png?v=2"><link rel="canonical" href="https://zifuneko.github.io/posts/3d91872f/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'CSP2024第一轮游记',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/fresh-light.css?v=20270102"><link rel="preload" href="/fonts/droid-sans-mono-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/harmonyos-sans-sc-regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/sf-pro-display-regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" type="image/png" sizes="256x256" href="/img/favicon-256.png?v=2"><link rel="icon" type="image/png" sizes="128x128" href="/img/favicon-128.png?v=2"><link rel="icon" type="image/png" sizes="64x64" href="/img/favicon.png?v=2"><link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png?v=2"><link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=2"><link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png?v=2"><meta name="generator" content="Hexo 8.1.2"></head><body><div class="bg-animation" id="web_bg" style="background: linear-gradient(135deg, #f2f8ff 0%, #fdf2f6 100%) fixed;"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">25</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">7</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">0</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/libraries/"><i class="fa-fw fas fa-book-open"></i><span> Libraries</span></a></div><div class="menus_item"><a class="site-page" href="/calendar/"><i class="fa-fw fas fa-calendar-days"></i><span> Calendar</span></a></div><div class="menus_item"><a class="site-page" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> Gallery</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">zifuneko's Blog</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/libraries/"><i class="fa-fw fas fa-book-open"></i><span> Libraries</span></a></div><div class="menus_item"><a class="site-page" href="/calendar/"><i class="fa-fw fas fa-calendar-days"></i><span> Calendar</span></a></div><div class="menus_item"><a class="site-page" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> Gallery</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">CSP2024第一轮游记</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2025-03-07T04:33:30.000Z" title="发表于 2025-03-07 12:33:30">2025-03-07</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2025-03-07T04:33:30.000Z" title="更新于 2025-03-07 12:33:30">2025-03-07</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">776</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>3 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="CSP2024第一輪遊記">CSP2024第一輪遊記</h1>
+<h2 id="序">序</h2>
+<p>乙巳春，天漸暖，怠。偶然起興，忽記起吾去年參賽之遊記忘之寫矣，故今錄去年所作之雜事。但因年代久遠，恐有之忘卻，蓋現僅記得十有六七，望見諒。</p>
+<p>——錄於二零二五年三月七日</p>
+<h2 id="文">文</h2>
+<p>二零二四年九月二十日，賽前一日。餘檢自身之裝備，繼而戲玩。餘視輿地圖，所處為餘所熟悉之小學，去家不遠，無慮。遂睡。</p>
+<p>翌日，餘查自身裝備是否完備，遂行。九時十五，餘達賽之處也，大門敞開，餘與母別，入場。此乃吾首次進入此校，昔日早聞其校聞名千裡，未曾前去一次。</p>
+<p>餘步入考場，此中已多人候於此，餘卻無一人識得。</p>
+<p>九時半點，始試之。餘为身备，因往日作 J 組題目時，常常僅得 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">60</span></span></span></span> 分左右，故目標也僅在於此。可望之題也，誠亦未嘗得見如此易題。在進行一時三十分鐘之鏖戰後，餘成矣，滿卷皆草。</p>
+<p>畢，餘與友交流，大驚失色。愚以為此卷真乃J組所極簡易之題也，卻於閱讀程序題與此友無一題之相同。吾痛心疾首，恐此試之敗績也。</p>
+<p>餘饑甚，乃出場而至求館，食於路，餘極不自信，觀穀民答之，於餘非异。蓋巧合也，餘想。調試心情，備日下之試。</p>
+<p>吃完飯，還有一時，歸家，念之去寢而緩衝精力，但身卻誠實向遊戲跑去。亦罷，遂上一局罷。少顷，又复往賽场矣。</p>
+<p>道中，餘萎靡不振，困倦异常，悔未嘗息之也。</p>
+<p>次試為 S 組，此試試者果少，多諳面。開試後三十分餘則否，好難之卷，將异或捲入迴圈何也？</p>
+<p>一時後焉得完卷，不勝喜。蓋盡餘蒙也。卷面潔，與上午卷子全為鮮。</p>
+<p>罷，皆痛絕，以為非人之作也。</p>
+<p>晚，於io中見一大犇告知餘之答案，餘意解。然固不能為也。</p>
+<h2 id="后">后</h2>
+<p>二零二四年九月廿七，成績出，J 組 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">90</span><span class="mord">+</span></span></span></span>，S 組 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">30</span><span class="mord">+</span></span></span></span>，雖意料之中，可成績還算較為優異。開始準備第二輪的事件。</p>
+<h3 id="后记">后记</h3>
+<p>呜呜这是我写的第一篇文言文，写文言文真的好难/kel，写的脑袋疼！而且其中的好多细节我都记不得了呜呜QAQ，那些古今异义，倒装句我都不会写不会用qwq。还有就是在J组对答案的时候我阅读程序是全对的！当时让我担惊受怕的好一阵的说！好气pwp</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://zifuneko.github.io">zifuneko</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://zifuneko.github.io/posts/3d91872f/">https://zifuneko.github.io/posts/3d91872f/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://zifuneko.github.io" target="_blank">zifuneko's Blog</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/OI/">OI</a><a class="post-meta__tags" href="/tags/%E6%B8%B8%E8%AE%B0/">游记</a></div><div class="post-share"><div class="social-share" data-image="/img/avatar.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/posts/251df793/" title="判断一个数是否是1-10的倍数"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">判断一个数是否是1-10的倍数</div></div><div class="info-2"><div class="info-item-1">判断一个数是否是1-10的倍数 1 全都是。 e.g. 3 是 1 的倍数。 2 全部的偶数。 e.g. 因为 4 是偶数，所以 4 是 2 的倍数。 3 所有数位相加，如果是 3 的倍数，那么原数就是 3 的倍数。如果数字较大，那么可以继续套用这个公式。 证明： 任意一个数字 abcd。 那么它在 10 进制中的值就为 1000×a+100×b+10×c+d。     1000×a+100×b+10×c+d =(999×a+99×b+9×c)+(a+b+c+d) 第一个括号中的式子 (999×a+99×b+9×c) 很明显可以被 3 整除，因此只需要判断 (a+b+c+d) 中的值。 e.g. 114，因为 1+1+4=6，6 是 3 的倍数，所以 114 是 3 的倍数。 4 只需要看最后两位数字，如果这个数字连续除以两次 2 都能除尽，那么这个数字就是 4 的倍数。 e.g. 72，72÷2=36，36÷2=18，所以 72 是 4 的倍数。 5 尾数是 0 或 5 的数。 e.g. 因为 105 的尾数是 5，所以 105 是 5 的倍数。 6 套用判断 2 和 3 的法...</div></div></div></a><a class="pagination-related" href="/posts/86037912/" title="STL总结"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">STL总结</div></div><div class="info-2"><div class="info-item-1">https://io.zouht.com/154.html 1 vector 连续的顺序的储存结构（和数组一样的类别），但是有长度可变的特性。 1.1 常用方法 1.1.1 构造 vector&lt;类型&gt; arr(长度, [初值]) 时间复杂度：O(n) 123vector&lt;int&gt; arr;         // 构造int数组vector&lt;int&gt; arr(100);    // 构造初始长100的int数组vector&lt;int&gt; arr(100, 1); // 构造初始长100的int数组，初值为1 1.1.2 添加&amp;删除  .push_back(元素)：在 vector 的末尾添加一个元素，数组长度 +1 .pop_back()：删除 vector 尾部的一个元素，数组长度 −1  时间复杂度：O(1) 1.1.3 中括号 和一般数组一样的作用。 1.1.4 常用方法    函数名 .size() .clear() .empty()     作用 获取当前 vector 的长度 清空 vector 如果是空返回 true...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/posts/123e73d5/" title="NX CSP 2026迷惑行为大赏"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-07</div><div class="info-item-2">NX CSP 2026迷惑行为大赏</div></div><div class="info-2"><div class="info-item-1"> 前情提要：   NX-S 迷惑行为大赏 喜报，宁夏今年的 S 组共有整整 71 位考生，中间单缺最吉利的一个 NX-S00066，其余到齐。较 25 年同比增长 −15.476%。共递交 217 份 文件、1.86262⋅105 字节、9.902⋅103 行。四道题 crystal / migrate / subway / hub 分别收到 71、54、54、38 份代码，呈现了单调不升序列，可见 S 组四道题的难度大致递增。 今年最耐人寻味的一组数字是：交满四份的 38 人，交三份的 9 人，交两份的 14 人，只交一份的 10 人，一份没交的 0 人。没有空手而归的，这一点比 J 组体面。至于得分，仅有 21 人获得有且仅有一个圆滚滚的数字，抱铃人数低至 29.6%！这也说明 NXOI 蒸蒸日上了。 39 份代码从头到尾没有出现过一次 freopen，8 份文件连两位数的字节都没凑满，15 人、30 份文件剥掉注释之后只剩一个常量。他们把分数让给了同考场的人，把风格留给了本文。这也无疑证明了我区仍存在大量慈善家。 在 AI 迅猛发展的当下，S 组的选手们也在尝试拓宽 “人机...</div></div></div></a><a class="pagination-related" href="/posts/cba2cd7/" title="WC2026 之旅"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-02-07</div><div class="info-item-2">WC2026 之旅</div></div><div class="info-2"><div class="info-item-1">马上又是一年 WC 呢，想了很久还是想把这篇邮寄发出来。 这里是蒻省 NX 的 WC 营员，以日记形式记录，大概记录了 WC 之旅。  好喜欢大家哦，怎么这么快就结束了…  本游寄主要出现的专有名词有：  人名  zifu，表示我。 daiari，代指 daiarineko； Alea，指 Alea，为我省队员； WRT，指 WRT_Partisan，为我省队员； szm，指代 shinzAnmono； gza，指 gza。   物名  块/io，指 tetr.io，俄罗斯方块； 雀，指麻雀，麻将； MC，Minecraft，我的世界。    全文使用计时法使用 24小时计时法。 Day -1 七点钟开启了新的一天。不知道为什么每次放假我都会起的很早，尽管前一天（也有可能是这一天）睡的很晚。 中午吃完饭又要去上 OI 课，高斯消元。一点都不好玩！困的要命，早上早起的报应吧。一起上课的一位初中同学居然在那里炫耀自己都已经放了一个月假啦！然后我才刚放一周，还要在这里上课，好气哦。不过看到旁边有比我更惨的 WRT 我也便不说什么了。 上完课，跟去冬令营的则说待会见，跟不去冬令营的我就说...</div></div></div></a><a class="pagination-related" href="/posts/36887770/" title="WC2026游记梗概"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-02-21</div><div class="info-item-2">WC2026游记梗概</div></div><div class="info-2"><div class="info-item-1">这里是 NX 回族自治区 NOI 冬令营 2026 营员。因为原游记写了一些【数据删除】的内容，所以写了梗概。天数按照手册上给的天数记录，即 Day 4 为测试日。 宣传 我省佬 记录完善 的游寄：https://www.luogu.com.cn/article/4q6v4g18 欢迎观看喵 Day 0 抵达青岛。 Day 1 来到城阳一中。 Day 2 颓。 Day 3 听了一天课，然而什么也没有听进去。 Day 4 测试。28，我省第二，是第一的 21​。倒闭了。 Day 5 继续颓。 Day 6 颓。 Day 7 颓。 Day 8 疏散。 </div></div></div></a><a class="pagination-related" href="/posts/7dfa65a3/" title="CSP2026 大哭记"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-05</div><div class="info-item-2">CSP2026 大哭记</div></div><div class="info-2"><div class="info-item-1">出分了，三十分，比初赛还要低。那个数字刺得眼睛生疼。小学的时候描摹考试失利的难过，那时只当是文字的修饰，直到此刻才明白，那些描写全都是真的。它就这样扎在眼前，醒目、锋利。 我应该直面它，不该逃避的，对吗？ 也许我真的该改变一下心态了吧。从小时候我就从来没有在这个 CSP 上面栽过跟头，可能回旋镖扎到高中上面了罢。  逢人且说三分话，未可全抛一片心。 有意栽花花不发，无心插柳柳成荫。  我一直在想，如果我只把 OI 当成爱好，会不会轻松很多。上高中以后，明明一直在认真往前走，一天天地写题、学习、整理、复盘，实力却好像在一点点往下掉。 所以，学 OI 的意义究竟是什么… 对于我的意义是不是已经结束了呢… 秋天。天气很好，不冷，也不热。这是我近年第一次准时并提前抵达了考点，仍然是宁夏大学。风擦过树梢，轻得像一句没有重量的期许。前两天刚考完期中考试，周六就又要来考 CSP，虽然光准备期中考试了，没有怎么复习，虽然期中考的也是依托，虽然这也是我最后一次参加 CSP，但是做了这么多模拟卷也令我充满信心与期望，认为七级勾也手到擒来。 进入考点坐到座位上，那个发密码条的老头感觉干不明白，不顺着发...</div></div></div></a><a class="pagination-related" href="/posts/93f916be/" title="CSP2025第一轮游记"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-09-20</div><div class="info-item-2">CSP2025第一轮游记</div></div><div class="info-2"><div class="info-item-1">九月二十日，二零二五年，星期六 吃完饭，zifu思考需不需要再复习复习。今年已经高中啦，所以说只会考 S 组。今年依旧宁大，不过初赛就在宁大，而且说是涂答题卡。真的嘛，宁夏初赛人就这么多嘛，怀着激动的心情我去了宁大。慕非得提前一个半小时就走，我说在那待着就是啥也干不了就在那等，硬生生的被我拖了半个小时。 路上有点堵，银川这个烂路天天就在这修修修，听慕说这条道去年就在这修，就给一条道通车。到了宁大进入考场发现考场时阶梯教室，座位空间极小，坐的好难受QAQ。 拿到卷子，前几道题全是没学过算法的题，一道都不会，干什么嘛，乱填这一块。01背包本来想把dp数组都填完，仔细想采药的状转方程，列了超级大的一个表格，然后发现不会填，浪费时间，最后还是每个选项都试了一遍）。 之后的单选和阅读程序主打一个仔细，做的超级慢，读程序也超级慢 QAQ，感觉不难，硬读是能读懂的，但是消费的是时间，那个 No egg 真是唐的没边了，没看懂要表达啥意思。做到补充程序就剩十来分钟，那个题也没时间读了，反正就看哪个选项眼熟就填哪个选项，当然这样做的坏处也显而易见。 剩两分钟，zifu 检查答题卡的答案和卷子上的答...</div></div></div></a><a class="pagination-related" href="/posts/e56559bd/" title="CYYZNOI 迷惑行为打赏"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-26</div><div class="info-item-2">CYYZNOI 迷惑行为打赏</div></div><div class="info-2"><div class="info-item-1">作为弱省队员，我们显然是去给获奖人员做分母的，因此写了一点我个人认为在 CYYZ NOI 里比较有意思的事情。 d0 天崩开局，YC（宁夏银川）抵达 CY（青岛城阳）的飞机没有一班是阳间时间点的，这导致我们近晚上八点才下飞机，打车去了城阳第一高级中学。  【删减】  快十点抵达了城阳第一高级中学，在寝室把东西放下，刚串到别人寝室说了两句我省领队的光辉战绩——天黑了。啥阴间 10:30 熄灯。 我们一致的认为中国拥有着广袤的土地，东方和西方具有不小的时差，这个时间点熄灯是极度不合理的。 熄灯后，我查看了 CCF 送的伴手礼，感觉良好，极为有用。 d1 早上六点通电，我被手机充电提示音吵醒了。我寝还有一个熬穿的，强强。  开幕式，总共四个节目，三个都是小学表演的。看那些小学生的表演，我全然无法有一点欣赏，只有对他们排练以及把头发剃光的心疼。到底是谁在看这些表演啊。 肚子的发表重要讲话：€€￡将要进军中国足球。 d2 连着两天都没有在上铺睡好的我把整张床从上铺搬离了下铺。那个床板太重实在不想再放上去，于是试图铺在了桌子上，床板的弹性形变貌似足够（直到疏散也没断），结果就是变成了一张极大...</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">zifuneko</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">25</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">7</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">0</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/zifuneko"><i class="fab fa-github"></i><span>GitHub</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">可爱喵可爱喵可爱喵可爱喵</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#CSP2024%E7%AC%AC%E4%B8%80%E8%BC%AA%E9%81%8A%E8%A8%98"><span class="toc-number">1.</span> <span class="toc-text">CSP2024第一輪遊記</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BA%8F"><span class="toc-number">1.1.</span> <span class="toc-text">序</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%87"><span class="toc-number">1.2.</span> <span class="toc-text">文</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%90%8E"><span class="toc-number">1.3.</span> <span class="toc-text">后</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%90%8E%E8%AE%B0"><span class="toc-number">1.3.1.</span> <span class="toc-text">后记</span></a></li></ol></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/posts/4f854512/" title="Post Front Matter">Post Front Matter</a><time datetime="2027-01-02T11:38:56.000Z" title="发表于 2027-01-02 19:38:56">2027-01-02</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/posts/b810b4a7/" title="C++笔记">C++笔记</a><time datetime="2027-01-02T04:56:36.000Z" title="发表于 2027-01-02 12:56:36">2027-01-02</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/posts/5b7595f3/" title="常用特殊符号">常用特殊符号</a><time datetime="2027-01-01T13:02:26.000Z" title="发表于 2027-01-01 21:02:26">2027-01-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/posts/93e4730e/" title="高等数学">高等数学</a><time datetime="2027-01-01T00:07:51.000Z" title="发表于 2027-01-01 08:07:51">2027-01-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/posts/4ff9ea48/" title="低等数学">低等数学</a><time datetime="2026-12-29T13:41:53.000Z" title="发表于 2026-12-29 21:41:53">2026-12-29</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 - 2027 By zifuneko</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>(async () => {
+  const showKatex = () => {
+    document.querySelectorAll('#article-container .katex').forEach(el => el.classList.add('katex-show'))
+  }
+
+  if (!window.katex_js_css) {
+    window.katex_js_css = true
+    try {
+      await btf.getCSS('https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css')
+      if (false) {
+        await btf.getScript('https://cdn.jsdelivr.net/npm/katex/dist/contrib/copy-tex.min.js')
+      }
+    } catch (e) {
+      console.error('[katex] failed to load assets, showing formulas anyway:', e)
+    }
+  }
+
+  showKatex()
+  btf.addGlobalFn('encrypt', showKatex, 'katex')
+})()</script><script>(() => {
+  const applyThemeDefaultsConfig = theme => {
+    if (theme === 'dark-mode') {
+      Chart.defaults.color = "rgba(255, 255, 255, 0.8)"
+      Chart.defaults.borderColor = "rgba(255, 255, 255, 0.2)"
+      Chart.defaults.scale.ticks.backdropColor = "transparent"
+    } else {
+      Chart.defaults.color = "rgba(0, 0, 0, 0.8)"
+      Chart.defaults.borderColor = "rgba(0, 0, 0, 0.1)"
+      Chart.defaults.scale.ticks.backdropColor = "transparent"
+    }
+  }
+
+  // Recursively traverse the config object and automatically apply theme-specific color schemes
+  const applyThemeConfig = (obj, theme) => {
+    if (typeof obj !== 'object' || obj === null) return
+
+    Object.keys(obj).forEach(key => {
+      const value = obj[key]
+      // If the property is an object and has theme-specific options, apply them
+      if (typeof value === 'object' && value !== null) {
+        if (theme in value) {
+          obj[key] = value[theme] // Apply the value for the current theme
+        } else {
+          // Recursively process child objects
+          applyThemeConfig(value, theme)
+        }
+      }
+    })
+  }
+
+  const destroyChart = canvas => {
+    const chart = canvas && window.Chart && Chart.getChart(canvas)
+    if (chart) chart.destroy()
+  }
+
+  const runChartJS = ele => {
+    window.loadChartJS = true
+
+    Array.from(ele).forEach((item, index) => {
+      const chartSrc = item.firstElementChild
+      const chartID = item.getAttribute('data-chartjs-id') || ('chartjs-' + index) // Use custom ID or default ID
+      const width = item.getAttribute('data-width')
+      const existingCanvas = document.getElementById(chartID)
+
+      // If a canvas already exists, destroy its chart and remove it to avoid rendering duplicates
+      if (existingCanvas) {
+        destroyChart(existingCanvas)
+        existingCanvas.parentNode.remove()
+      }
+
+      const chartDefinition = chartSrc.textContent
+      const canvas = document.createElement('canvas')
+      canvas.id = chartID
+
+      const div = document.createElement('div')
+      div.className = 'chartjs-wrap'
+
+      if (width) {
+        div.style.width = width
+      }
+
+      div.appendChild(canvas)
+      chartSrc.insertAdjacentElement('afterend', div)
+
+      const ctx = document.getElementById(chartID).getContext('2d')
+
+      const config = JSON.parse(chartDefinition)
+
+      const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark-mode' : 'light-mode'
+
+      // Set default styles (initial setup)
+      applyThemeDefaultsConfig(theme)
+
+      // Automatically traverse the config and apply dual-mode color schemes
+      applyThemeConfig(config, theme)
+
+      new Chart(ctx, config)
+    })
+  }
+
+  const loadChartJS = () => {
+    const chartJSEle = document.querySelectorAll('#article-container .chartjs-container')
+    if (chartJSEle.length === 0) return
+
+    window.loadChartJS ? runChartJS(chartJSEle) : btf.getScript('https://cdn.jsdelivr.net/npm/chart.js/dist/chart.umd.min.js').then(() => runChartJS(chartJSEle))
+  }
+
+  // Destroy all charts before navigating away to avoid leaks
+  btf.addGlobalFn('pjaxSendOnce', () => {
+    document.querySelectorAll('.chartjs-wrap canvas').forEach(destroyChart)
+  }, 'chartjs')
+
+  // Listen for theme change events
+  btf.addGlobalFn('themeChange', loadChartJS, 'chartjs')
+  btf.addGlobalFn('encrypt', loadChartJS, 'chartjs')
+
+  window.pjax ? loadChartJS() : document.addEventListener('DOMContentLoaded', loadChartJS)
+})()</script><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = {"data-category":"Announcements","data-lang":"zh-CN","data-input-position":"bottom","data-loading":"lazy","data-emit-metadata":"0","data-strict":"0"}
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': (option && option['data-mapping']) || 'pathname' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'zifuneko/zifuneko.github.io',
+      'data-repo-id': 'R_kgDOWiMnRA',
+      'data-category-id': 'DIC_kwDOWiMnRM4DOZ4i',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !false) {
+    if (false) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="Search posts..." type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div></body></html>
