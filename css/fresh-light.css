@@ -1515,3 +1515,11 @@ html[lang="zh-TW"] body {
     "HarmonyOS Sans SC", "PingFang TC", "Microsoft JhengHei",
     "PingFang SC", "Microsoft YaHei", sans-serif;
 }
+
+/* ===== 长文渲染性能 =====
+   屏外的代码块不参与布局与绘制，滚动时浏览器只处理可见部分。
+   contain-intrinsic-size 提供占位高度，避免滚动条长度跳动。 */
+#article-container figure.highlight {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
